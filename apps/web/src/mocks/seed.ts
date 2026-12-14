@@ -338,7 +338,7 @@ export function seedAssignments(school: School, grade: number, mathsId: string, 
     ['2. Add the following numbers:', '245 + 132 = ?', '377'],
     ['3. Add the following numbers:', '364 + 128 = ?', '492'],
     ['4. Find the sum:', '418 + 256 = ?', '674'],
-    ['5. Aarav has 155 marbles and gets 125 more. Total marbles?', '155 + 125 = ?', '280'],
+    ['5. Ravi has 155 marbles and gets 125 more. Total marbles?', '155 + 125 = ?', '280'],
   ] as const;
   const base = (id: string, o: Partial<AssignmentRecord>): AssignmentRecord => ({
     id: `${p}${id}`, schoolId: school.id, grade, title: '', subjectId: mathsId, subjectName: 'Maths', chapterTitle: null, dueAt: at(1, 23, 59),

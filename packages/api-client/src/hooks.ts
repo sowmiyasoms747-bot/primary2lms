@@ -201,6 +201,10 @@ export function useSubmitAssignment() {
     mutationFn: ({ assignmentId, body }) => api.submitAssignment(assignmentId, body),
     onSuccess: (s) => {
       qc.setQueryData(qk.submission(s.id), s);
+      // Show "in review" straight away instead of the stale "to do" while the refetch runs.
+      qc.setQueryData<T.Assignment>(qk.assignment(s.assignmentId), (a) =>
+        a ? { ...a, status: s.status, submissionId: s.id, submittedAt: s.submittedAt } : a,
+      );
       void qc.invalidateQueries({ queryKey: ['assignments'] });
       void qc.invalidateQueries({ queryKey: qk.assignment(s.assignmentId) });
       void qc.invalidateQueries({ queryKey: qk.summary });

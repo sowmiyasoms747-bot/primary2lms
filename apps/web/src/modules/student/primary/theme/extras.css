@@ -684,6 +684,8 @@ html.theme-primary.als-reduced-motion *::after {
   border-radius: inherit;
 }
 .theme-primary .plank-locked .als-plank-hit { cursor: not-allowed; }
+/* The demo's plank text has its own z-index; let clicks fall through it to the hit area. */
+.theme-primary .wooden-plank-row:has(> .als-plank-hit) > :not(.als-plank-hit) { pointer-events: none; }
 .theme-primary .als-plank-hit:focus-visible { outline: 4px solid #2b1055; outline-offset: 3px; }
 
 /* Full-size hit area on each stepping island: keeps the demo's island markup (and its CSS) untouched. */
@@ -782,3 +784,30 @@ html.theme-primary.als-reduced-motion *::after {
   .theme-primary .als-list-row { flex-wrap: wrap; }
   .theme-primary .als-list-row .als-row-main { flex-basis: calc(100% - 60px); }
 }
+
+/* ---------- Assignments (data-bound) ---------- */
+.theme-primary .badge-red-score { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.theme-primary .als-exam-note.is-warn { color: #b45309; }
+.theme-primary .als-asg-due { font-weight: 800; font-size: 0.85rem; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); margin-right: 6px; }
+.theme-primary .als-asg-due.is-urgent { color: #fde68a; }
+.theme-primary .als-asg-upload { margin: 14px 0 4px; padding: 12px 14px; border: 2px dashed #c4b5fd; border-radius: 16px; background: #faf5ff; text-align: left; }
+.theme-primary .als-asg-upload-title { font-size: 1rem; font-weight: 800; color: #4c1d95; margin: 0 0 8px; }
+.theme-primary .als-asg-upload-rule { font-weight: 600; color: #6b7280; font-size: 0.85rem; }
+.theme-primary .als-asg-upload-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.theme-primary .als-asg-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.theme-primary .als-asg-files.is-static { margin: 10px auto; max-width: 420px; text-align: left; }
+.theme-primary .als-asg-file { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: #fff; border: 1px solid #e9d5ff; font-weight: 700; color: #334155; }
+.theme-primary .als-asg-file.is-error { border-color: #fca5a5; background: #fef2f2; }
+.theme-primary .als-asg-file-name { flex: 1 1 160px; overflow-wrap: anywhere; }
+.theme-primary .als-asg-file-size { color: #6b7280; font-size: 0.85rem; }
+.theme-primary .als-asg-file-error { color: #b91c1c; font-size: 0.85rem; flex-basis: 100%; }
+.theme-primary .als-asg-file-btn { border: 0; background: none; color: #6d28d9; font-weight: 800; text-decoration: underline; cursor: pointer; padding: 4px; }
+.theme-primary .als-asg-progress { width: 120px; height: 10px; accent-color: #22c55e; }
+.theme-primary .als-asg-problem { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; background: #fef2f2; color: #b91c1c; font-weight: 800; }
+.theme-primary .btn-start-quiz-green-giant[aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+.theme-primary dl.inst-details-list, .theme-primary .inst-details-list dd { margin: 0; }
+.theme-primary .flow-breadcrumbs-bar a.bc-link { text-decoration: none; }
+.theme-primary a.btn-review-answers, .theme-primary a.btn-result-action, .theme-primary a.btn-history-view { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.theme-primary .als-asg-upload-actions .btn-review-answers { width: auto; flex: 1 1 140px; padding: 8px 14px; font-size: 0.95rem; }
+.theme-primary p.score-box-big { white-space: nowrap; margin: 0; }
+.theme-primary .result-stats-col .als-teacher-comment { padding: 12px 16px; border-radius: 16px; background: #fff; border: 1.5px solid #e9d5ff; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
