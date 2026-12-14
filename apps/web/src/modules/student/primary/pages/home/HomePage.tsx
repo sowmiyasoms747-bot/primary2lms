@@ -172,7 +172,7 @@ function LeaderboardWidget({ podium }: { podium: Summary['podium'] }) {
         </div>
         <span className="leaderboard-subnote">Top 3 This Week</span>
       </div>
-      <Link to={`${P.achievements}?screen=4`} className="leaderboard-podium-wrap" aria-label="Open the class leaderboard">
+      <Link to={`${P.achievements}/leaderboard`} className="leaderboard-podium-wrap" aria-label="Open the class leaderboard">
         <img src={img('illustrations/leaderboard-podium-exact.webp')} alt="" className="podium-img" />
       </Link>
       <ol className="als-visually-hidden">

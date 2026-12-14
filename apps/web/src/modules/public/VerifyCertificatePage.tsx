@@ -8,6 +8,12 @@ export default function VerifyCertificatePage() {
   const { code = '' } = useParams();
   const q = useVerifyCertificate(code);
   if (q.isPending) return <AuthShell title="Checking certificate…"><p role="status">Please wait.</p></AuthShell>;
+  if (q.isError && q.error.kind === 'not_found')
+    return (
+      <AuthShell title="Certificate not valid" lead={`Code ${code}`}>
+        <p className="als-auth-alert" role="alert">No certificate has this code.</p>
+      </AuthShell>
+    );
   if (q.isError)
     return (
       <AuthShell title="Couldn't check this certificate">

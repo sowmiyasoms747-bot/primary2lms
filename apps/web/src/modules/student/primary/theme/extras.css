@@ -626,7 +626,8 @@ html.theme-primary.als-reduced-motion *::after {
 }
 
 /* ---------- Home additions (Stage 4: continue learning + bookmarks) ---------- */
-.theme-primary .als-unstyled-list { list-style: none; margin: 0; padding: 0; }
+/* Zero specificity: removes browser list styling but lets the demo class on the same element keep its own margins and padding. */
+:where(.theme-primary) :where(.als-unstyled-list) { list-style: none; margin: 0; padding: 0; }
 .theme-primary .als-widget-empty { margin: 12px 4px; font-weight: 800; color: #475569; }
 .theme-primary .als-widget-empty a { color: #6d28d9; }
 .theme-primary .als-continue-row {
@@ -824,3 +825,31 @@ html.theme-primary.als-reduced-motion *::after {
 .theme-primary dl.live-meta-list, .theme-primary .live-meta-list dd { margin: 0; }
 .theme-primary h1.section-title-bold { font-size: 1.5em; margin: 0.83em 0; } /* the demo used an h2 here */
 .theme-primary .prep-row-left > span { text-align: left; }
+
+/* ---------- Achievements (data-bound) ---------- */
+.theme-primary .als-h-reset { margin: 0; font-size: inherit; font-weight: inherit; }
+.theme-primary table.als-lb-table { display: block; width: 100%; border-collapse: separate; }
+.theme-primary table.als-lb-table thead, .theme-primary table.als-lb-table tbody { display: block; }
+.theme-primary table.als-lb-table th { text-align: left; font: inherit; }
+.theme-primary table.als-lb-table td { padding: 0; }
+.theme-primary .av-lb-row td.av-lb-student { display: flex; align-items: center; gap: 12px; }
+.theme-primary .av-avatar .als-avatar-initials { display: grid; place-items: center; width: 100%; height: 100%; font-weight: 900; color: #6d28d9; background: #ede9fe; border-radius: 50%; font-size: 0.95rem; }
+.theme-primary .als-lb-note { text-align: center; margin: 14px 0 0; font-weight: 700; color: #475569; }
+.theme-primary .als-lb-note a { color: #6d28d9; font-weight: 800; }
+.theme-primary span.av-tab { cursor: default; }
+.theme-primary a.av-cat-tile, .theme-primary a.av-badge, .theme-primary a.av-filter, .theme-primary a.qz-btn { text-decoration: none; }
+.theme-primary .av-badge-grid > li { display: contents; }
+.theme-primary .als-level-shield { position: relative; display: inline-block; }
+.theme-primary .als-level-shield b { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font: 900 1.1rem var(--font-display); color: #fff; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.4); }
+.theme-primary .av-stat { list-style: none; }
+.theme-primary .als-cert { margin: 6px 0 0; padding: 10px; border-radius: 14px; background: #fffaf0; border: 10px solid #7c3aed; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); }
+.theme-primary .als-cert-inner { border: 3px solid #f5b301; border-radius: 6px; padding: 16px 14px; text-align: center; color: #475569; }
+.theme-primary .als-cert-inner p { margin: 4px 0; }
+.theme-primary .als-cert-kicker { font: 800 1.35rem var(--font-display); color: #2b1055; }
+.theme-primary .als-cert-title { font: 800 1.1rem var(--font-display); color: #7c3aed; }
+.theme-primary .als-cert-name { font: 900 1.6rem var(--font-display); color: #1e144a; }
+.theme-primary .als-cert-small { font-size: 0.9rem; font-weight: 700; }
+.theme-primary .als-cert-verify { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; text-align: left; font-size: 0.85rem; font-weight: 700; }
+.theme-primary .als-cert-verify img { border-radius: 6px; background: #fff; }
+.theme-primary .als-cert-verify a { color: #6d28d9; overflow-wrap: anywhere; }
+.theme-primary .als-cert-qr-wait { display: grid; place-items: center; width: 110px; height: 110px; background: #f1f5f9; border-radius: 6px; }

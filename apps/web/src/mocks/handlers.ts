@@ -734,22 +734,32 @@ export const handlers = [
   http.get('/api/gamification/me', authed((ctx) => {
     const level = Math.floor(ctx.st.points / 300) + 1;
     const next = level * 300;
-    const done = ctx.content.chapters.filter((c) => (ctx.st.journey[c.id] ?? 0) >= 4).length + (ctx.user.id === 'S1001' ? 15 : 0);
+    // The demo student starts with 20 chapters done across the year (the demo's own figure).
+    const done = ctx.content.chapters.filter((c) => (ctx.st.journey[c.id] ?? 0) >= 4).length + (ctx.user.id === 'S1001' ? 14 : 0);
+    const MILESTONES = [5, 10, 20, 30, 50];
+    // "Current" is the latest milestone reached (as in the demo); the next one is the reward to work towards.
+    const reachedIdx = MILESTONES.reduce((acc, n, i) => (done >= n ? i : acc), -1);
+    const target = MILESTONES[reachedIdx + 1] ?? null;
     return json<T.Gamification>({
       points: ctx.st.points, stars: ctx.st.stars, level, nextLevelPoints: next, levelProgressPercent: Math.round((ctx.st.points / next) * 100),
       streakDays: streakDays(ctx), classRank: leaderboardFor(ctx.user).me?.rank ?? null, badges: badgesFor(ctx.user.id),
       earnRules: [{ label: 'Finish a chapter', points: 50 }, { label: 'Quiz 10/10', points: 30 }, { label: 'Submit assignment', points: 20 }, { label: 'Daily streak', points: 10 }],
-      milestones: [5, 10, 20, 30, 50].map((n, i, all) => ({ label: `${n} Chapters`, state: done >= n ? 'reached' : done >= (all[i - 1] ?? 0) ? 'current' : 'upcoming' })),
-      nextReward: { title: 'Next Reward', detail: 'Complete 20 Chapters to earn the "Chapter Champion" Badge!', progressLabel: `${done} of 20 chapters done – ${Math.max(0, 20 - done)} to go!`, percent: Math.min(100, Math.round((done / 20) * 100)) },
+      milestones: MILESTONES.map((n, i) => ({ label: `${n} Chapters`, state: i < reachedIdx ? 'reached' : i === reachedIdx ? 'current' : 'upcoming' })),
+      nextReward: target
+        ? { title: 'Next Reward', detail: `Complete ${target} Chapters to earn the “Chapter Champion” Badge!`, progressLabel: `${done} of ${target} chapters done – ${target - done} to go!`, percent: Math.min(100, Math.round((done / target) * 100)) }
+        : null,
     });
   })),
   http.get('/api/leaderboard/class', authed((ctx) => json(leaderboardFor(ctx.user)))),
   http.get('/api/certificates/mine', authed((ctx) => json(certificatesFor(ctx.user)))),
   http.get('/api/certificates/verify/:code', publicRoute(({ params }) => {
     const found = findCertificate(String(params.code));
-    if (!found) return json<T.CertificateVerify>({ valid: false, reason: 'not_found' }, 404);
-    const { cert } = found;
-    return json<T.CertificateVerify>({ valid: true, title: cert.title, studentName: cert.studentName, schoolName: cert.schoolName, issuedAt: cert.issuedAt, revoked: false });
+    if (!found) return json<T.CertificateVerify>({ valid: false, reason: 'not_found' });
+    const { cert, revoked } = found;
+    if (revoked) return json<T.CertificateVerify>({ valid: false, reason: 'revoked' });
+    // Public page: only first name + initial, never the child's full name.
+    const [first = '', last = ''] = cert.studentName.split(' ');
+    return json<T.CertificateVerify>({ valid: true, title: cert.title, studentName: `${first} ${last.charAt(0)}.`.trim(), schoolName: cert.schoolName, issuedAt: cert.issuedAt, revoked: false });
   })),
   http.get('/api/portfolio/me', authed((ctx) => {
     const lessons = ctx.st.completedLessons.map((c) => ({ c, l: ctx.content.lessons.find((l) => l.id === c.lessonId) })).filter((x) => x.l);

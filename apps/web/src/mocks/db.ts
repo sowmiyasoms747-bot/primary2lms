@@ -298,7 +298,7 @@ export function leaderboardFor(user: MockUser): T.Leaderboard {
   const others = user.id === 'S1001'
     ? DEMO_LEADERBOARD.filter((r) => r.name !== '__me__')
     : USERS.filter((u) => u.schoolId === user.schoolId && u.grade === user.grade && u.section === user.section && u.id !== user.id && !student(u.id).prefs.leaderboardOptOut).map((u) => ({ name: displayName(u), avatar: null as string | null, points: student(u.id).points }));
-  const rows = [...others.map((o) => ({ displayName: o.name, avatarUrl: o.avatar, points: o.points, isMe: false })), { displayName: displayName(user), avatarUrl: user.avatar, points: me.points, isMe: true }]
+  const rows = [...others.map((o) => ({ displayName: o.name, avatarUrl: o.avatar ? `avatar:${o.avatar}` : null, points: o.points, isMe: false })), { displayName: displayName(user), avatarUrl: user.avatar ? `avatar:${user.avatar}` : null, points: me.points, isMe: true }]
     .sort((a, b) => b.points - a.points)
     .map((r, i) => ({ ...r, rank: i + 1 }));
   const mine = rows.find((r) => r.isMe)!;
@@ -308,10 +308,17 @@ export function leaderboardFor(user: MockUser): T.Leaderboard {
 export function certificatesFor(user: MockUser): T.Certificate[] {
   if (user.id !== 'S1001') return [];
   const school = schoolById(user.schoolId)!;
-  return CERTIFICATES.map((c) => ({ id: c.id, title: c.title, detail: c.detail, issuedAt: at(c.day, 12), studentName: displayName(user), schoolName: school.name, verifyCode: c.code }));
+  return CERTIFICATES.map((c) => ({ id: c.id, title: c.title, detail: c.detail, issuedAt: at(c.day, 12), studentName: `${user.firstName} ${user.lastName}`, schoolName: school.name, verifyCode: c.code }));
 }
 
+/** A certificate the school withdrew (issued by mistake): the verify page must say "revoked". */
+export const REVOKED_CERTIFICATE = 'ALS-5R0V-K3D1';
+
 export function findCertificate(code: string): { cert: T.Certificate; revoked: boolean } | null {
+  if (code.toUpperCase() === REVOKED_CERTIFICATE) {
+    const u = USERS[0]!;
+    return { cert: { id: 'cert-revoked', title: 'Science – Chapter Completion', detail: '', issuedAt: at(-20, 12), studentName: displayName(u), schoolName: schoolById(u.schoolId)!.name, verifyCode: REVOKED_CERTIFICATE }, revoked: true };
+  }
   for (const u of USERS) {
     const c = certificatesFor(u).find((x) => x.verifyCode.toUpperCase() === code.toUpperCase());
     if (c) return { cert: c, revoked: false };
