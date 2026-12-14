@@ -762,3 +762,23 @@ html.theme-primary.als-reduced-motion *::after {
 .theme-primary a.qz-crumb-link, .theme-primary a.qz-view-btn { text-decoration: none; }
 .theme-primary a.qz-btn { display: inline-flex; align-items: center; justify-content: center; }
 .theme-primary .als-quiz-explain { margin: 12px auto 0; max-width: 720px; padding: 10px 16px; border-radius: 14px; background: #fff7ed; color: #7c2d12; font-weight: 800; }
+.theme-primary .als-modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.theme-primary .als-modal-cancel { background: #fff !important; color: #475569 !important; border: 2px solid #cbd5e1 !important; box-shadow: none !important; }
+
+/* ---------- Exams + new list pages ---------- */
+.theme-primary .als-page-card { max-width: 1060px; margin: 0 auto; }
+.theme-primary .als-page-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.theme-primary .als-page-head-icon { width: 64px; height: 64px; object-fit: contain; }
+.theme-primary .als-page-head .qz-heading { margin: 0; text-align: left; }
+.theme-primary .als-page-head .qz-tagline { margin: 2px 0 0; text-align: left; }
+.theme-primary .als-list-row .qz-btn { padding: 8px 16px; font-size: 0.95rem; white-space: nowrap; }
+.theme-primary .als-exam-rules { margin: 6px 0 0 18px; display: grid; gap: 4px; font-weight: 700; }
+.theme-primary .als-exam-note { font-weight: 800; color: #6b21a8; margin-top: 12px; }
+.theme-primary .als-exam-result { margin-top: 14px; }
+.theme-primary .als-teacher-comment { margin: 8px 0 0; font-weight: 700; color: #334155; }
+.theme-primary .als-exam-counter { display: block; text-align: center; margin: 0 0 6px; }
+.theme-primary .als-exam-hud { flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .theme-primary .als-list-row { flex-wrap: wrap; }
+  .theme-primary .als-list-row .als-row-main { flex-basis: calc(100% - 60px); }
+}

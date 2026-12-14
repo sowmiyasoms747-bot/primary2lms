@@ -9,7 +9,7 @@ test('School A student completes theory, video, game and challenge and earns XP'
   const before = await headerPoints(page);
 
   // Maths → Addition chapter journey.
-  await page.getByRole('link', { name: 'Maths' }).first().click();
+  await page.getByRole('region', { name: 'Explore Your Subjects' }).getByRole('link', { name: 'Maths' }).click();
   await expect(page.getByRole('heading', { name: 'Maths chapters' })).toBeAttached();
   await page.getByRole('button', { name: /Chapter 2: Addition/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Addition' })).toBeVisible();
