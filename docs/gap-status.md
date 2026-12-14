@@ -12,8 +12,8 @@ Status of every item in `ALS-Primary-gap-report.md` (14 Dec 2026). The README st
 
 | # | Item | Status | Evidence / still to do |
 |---|---|---|---|
-| C1 | Branding: ALS, Ask Lumi | Partial | Done: title, favicon, sidebar, mobile header. Still to do: the Ask Lumi page. The fox mascot is kept (open question 2). |
-| C2 | No hard-coded demo data | Partial | Done: Home, Learning, Lessons, Quizzes and Exams load from the API. Still to do: the stub Progress and Ask Lumi views still contain demo literals. |
+| C1 | Branding: ALS, Ask Lumi | Done | Title, favicon, sidebar, mobile header, and the Ask Lumi pages (new "Ask Lumi" wooden sign made from the demo sign by `scripts/make-lumi-sign.mjs`; crumbs and headings say Ask Lumi / Lumi). The fox mascot is kept (open question 2). |
+| C2 | No hard-coded demo data | Partial | Done: Home, Learning, Lessons, Quizzes and Exams load from the API. Ask Lumi loads conversations, answers, practice, notes, study plan and insights from the API. Still to do: the stub Progress view still contains demo literals. |
 | C3 | Subjects from enrolment and entitlement | Done | `GET /api/subjects` returns the school's package. School B has 3 subjects. Empty state: "No subjects yet". |
 | C4 | Class-only leaderboard | Partial | Done: the Achievements leaderboard shows the class and section only (School and All Students tabs removed); names are first name + initial; opted-out classmates are left out by the API; the page links to the opt-out (e2e). Still to do: the opt-out switch on the Settings page. |
 | C5 | Live through a provider | Done | The join API's `joinUrl` opens in a new tab with no opener; the demo's in-app room (screens 5–6: camera grid, screen-share, open chat) is removed; the get-ready screen says camera off and mic muted when joining; `public/mock-live-room.html` stands in for the provider; reminders are saved by the API (`tests/e2e/live.spec.ts`). |
@@ -23,7 +23,7 @@ Status of every item in `ALS-Primary-gap-report.md` (14 Dec 2026). The README st
 | C9 | Server-side completion and unlocks | Done | `lesson.completed` events; the journey comes from the API; locked steps are refused with 409. |
 | C10 | Certificates with QR and verify | Done | Each certificate shows a QR code and code linking to the public `/certificates/verify/:code` page (valid / revoked / not found); the PNG download includes the QR. The public page shows only first name + initial (e2e). |
 | C11 | Virtual-only rewards | Done | Milestones and the next reward come from the API; no redeem, shop, coupon or exchange wording (checked in e2e). |
-| C12 | XSS / `innerHTML` | Partial | No `innerHTML` or `dangerouslySetInnerHTML` in `src`. Still to do: Ask Lumi with safe markdown (HTML disabled) and a test. |
+| C12 | XSS / `innerHTML` | Done | No `innerHTML` or `dangerouslySetInnerHTML` in `src`. Lumi answers go through `SafeMarkdown` (bold and lists only, every character a text node). e2e `ask-lumi.spec.ts` sends `<img src=x onerror=…>` and checks it shows as text and nothing runs. Answer pictures are a fixed enum of built-in art, never a URL or HTML. |
 | C13 | Remove the fit-to-frame zoom | Partial | Done: the 5 zoom rules are removed. Still to do: a test at 200% browser zoom and the responsive visual checks. |
 | C14 | Accessibility | Partial | Done: buttons and links, `aria-*` on journey, quiz and exam screens; reduced motion; sound off by default. Still to do: Settings (text size, read aloud) and a full WCAG pass. |
 | C15 | Asset performance | Partial | Done: WebP/AVIF, kebab-case names, unused files left out. Still to do: the build size check (first load under 3 MB). The CDN belongs to deployment (Vite `base`). |
@@ -37,7 +37,7 @@ Status of every item in `ALS-Primary-gap-report.md` (14 Dec 2026). The README st
 | M1 | Login and routing | Done (e2e: part) | School ID + Student ID + password; forced change; logout; expiry goes to `/login?expired=1`; band routing by `enrolledGrade`. Still to do: e2e tests for forced change, expiry and band routing. |
 | M2 | Tenant and entitlement | Done (e2e: part) | 403 for other-school data (e2e); subscription-expired screen. Still to do: e2e for the expired school. |
 | M3 | Native exams | Done | `tests/e2e/exams.spec.ts`. |
-| M4 | Ask Lumi | To do | Text, voice, photo, sources, read-aloud, daily cap (429), flagged, "Ask my teacher". |
+| M4 | Ask Lumi | Done (frontend) | Text; hold-to-talk voice (MediaRecorder → signed upload `lumi-audio`, transcript shown); photo (`lumi-image`, type/size checked); lesson sources linked; Listen (speech synthesis, also automatic when the Read aloud preference is on); 👍/👎 feedback; copy; daily cap (remaining count, 429 → friendly stop); flagged answers (teacher told by the server); "Ask my teacher" escalation; history with delete-all; practice, notes (download, save), study plan, insights. Voice/photo follow `me.features` and the build flags (School B has voice off). RAG and safety filtering are backend work; the mock imitates them. e2e: `ask-lumi.spec.ts` (7) and `ask-lumi-voice.spec.ts` (fake microphone). New contract endpoints: GET/DELETE `/api/ai/lumi/conversations[/:id]`, POST `/api/ai/lumi/feedback`, POST `/api/ai/lumi/notes/saved`. |
 | M5 | Notifications | Partial | API and mock are ready. Still to do: the bell count, page and mark-read. |
 | M6 | Profile and settings | Partial | Preferences API and store are ready; sound is off by default. Still to do: the page. |
 | M7 | Portfolio | To do | |

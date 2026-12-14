@@ -24,6 +24,7 @@ export const qk = {
   live: ['live', 'mine'] as const,
   recordings: ['recordings', 'mine'] as const,
   lumiConversations: ['lumi', 'conversations'] as const,
+  lumiConversation: (id: string) => ['lumi', 'conversations', id] as const,
   lumiInsights: ['lumi', 'insights'] as const,
   lumiPlan: ['lumi', 'plan'] as const,
   lumiNotes: (lessonId: string) => ['lumi', 'notes', lessonId] as const,
@@ -91,6 +92,8 @@ export const useMyLiveSessions = () => useQuery<T.LiveSession[], ApiError>({ que
 export const useMyRecordings = () => useQuery<T.Recording[], ApiError>({ queryKey: qk.recordings, queryFn: api.myRecordings });
 export const useLumiConversations = () =>
   useQuery<T.LumiConversation[], ApiError>({ queryKey: qk.lumiConversations, queryFn: api.lumiConversations });
+export const useLumiConversation = (id: string) =>
+  useQuery<T.LumiConversationDetail, ApiError>({ queryKey: qk.lumiConversation(id), queryFn: () => api.lumiConversation(id), enabled: !!id });
 export const useLumiInsights = () => useQuery<T.LumiInsights, ApiError>({ queryKey: qk.lumiInsights, queryFn: api.lumiInsights });
 export const useLumiStudyPlan = () => useQuery<T.LumiStudyPlan, ApiError>({ queryKey: qk.lumiPlan, queryFn: api.lumiStudyPlan });
 export const useLumiNotes = (lessonId: string) =>
@@ -231,6 +234,22 @@ export function useSendLumi() {
       void qc.invalidateQueries({ queryKey: qk.lumiInsights });
     },
   });
+}
+export function useClearLumiHistory() {
+  const qc = useQueryClient();
+  return useMutation<{ deleted: number }, ApiError, void>({
+    mutationFn: api.clearLumiConversations,
+    onSuccess: () => {
+      qc.removeQueries({ queryKey: qk.lumiConversations, predicate: (q) => q.queryKey.length === 3 });
+      qc.setQueryData<T.LumiConversation[]>(qk.lumiConversations, []);
+    },
+  });
+}
+export function useLumiFeedback() {
+  return useMutation<{ ok: true }, ApiError, T.LumiFeedbackRequest>({ mutationFn: api.lumiFeedback });
+}
+export function useSaveLumiNotes() {
+  return useMutation<{ saved: true }, ApiError, string>({ mutationFn: api.saveLumiNotes });
 }
 export function useEscalateLumi() {
   return useMutation<{ ticketId: string; status: 'sent' }, ApiError, T.LumiEscalateRequest>({ mutationFn: api.escalateLumi });

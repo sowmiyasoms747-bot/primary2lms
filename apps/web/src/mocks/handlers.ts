@@ -228,14 +228,14 @@ function autoSubmitIfExpired(a: ExamAttemptRecord) {
 /* ------------------------------------------------------------------ Ask Lumi (canned, safe) */
 const BLOCKED = /\b(kill|hurt|weapon|address|phone number|password|stupid|hate)\b/i;
 
-function lumiAnswer(ctx: Ctx, text: string): { answer: string; sources: T.LumiSource[] } {
+function lumiAnswer(ctx: Ctx, text: string): { answer: string; sources: T.LumiSource[]; visual?: T.LumiMessage['visual'] } {
   const lessons = ctx.content.lessons;
   const find = (pred: (l: T.Lesson) => boolean) => lessons.find(pred);
   const t = text.toLowerCase();
   if (/rain/.test(t))
-    return { answer: 'It rains because tiny water droplets in the clouds join together, become heavy, and fall down as rain. 🌧️', sources: srcs(find((l) => /water/i.test(l.title))) };
+    return { answer: 'It rains because tiny water droplets in the clouds join together, become heavy, and fall down as rain. 🌧️', sources: srcs(find((l) => /water/i.test(l.title))), visual: 'rain-cycle' };
   if (/photosynthesis|plant/.test(t))
-    return { answer: 'Photosynthesis is how green plants make their own food. They use **sunlight**, **water** and **carbon dioxide**, and give out oxygen. 🌱', sources: srcs(find((l) => /plant/i.test(l.title))) };
+    return { answer: 'Photosynthesis is how green plants make their own food. They use **sunlight**, **water** and **carbon dioxide**, and give out oxygen. 🌱', sources: srcs(find((l) => /plant/i.test(l.title))), visual: 'photosynthesis' };
   const add = t.match(/(\d+)\s*\+\s*(\d+)/);
   if (add) {
     const [a, b] = [Number(add[1]), Number(add[2])];
@@ -246,7 +246,7 @@ function lumiAnswer(ctx: Ctx, text: string): { answer: string; sources: T.LumiSo
   return { answer: "That's a great question! I can help with things from your lessons. Try asking about a topic from your subjects, or tap **Ask my teacher**. 😊", sources: [] };
 }
 const srcs = (l: T.Lesson | undefined): T.LumiSource[] => (l ? [{ lessonId: l.id, title: l.title, subjectName: l.subjectName }] : []);
-const LUMI_DAILY_LIMIT = 20;
+const lumiLimit = () => mockSettings.lumiDailyLimit;
 
 /* ------------------------------------------------------------------ handlers */
 export const handlers = [
@@ -658,7 +658,7 @@ export const handlers = [
   /* ---------- Ask Lumi ---------- */
   http.post('/api/ai/lumi/messages', authed(async (ctx, { request }) => {
     const b = await body<T.LumiMessageRequest>(request);
-    if (ctx.st.lumiUsedToday >= LUMI_DAILY_LIMIT) return err(429, 'daily_limit', "You've asked Lumi a lot today! Come back tomorrow, or ask your teacher.");
+    if (ctx.st.lumiUsedToday >= lumiLimit()) return err(429, 'daily_limit', "You've asked Lumi a lot today! Come back tomorrow, or ask your teacher.");
     let transcript: string | null = null;
     let text = (b.text ?? '').trim();
     if (b.audioUploadId) {
@@ -679,14 +679,31 @@ export const handlers = [
       conv = { id: uid('conv'), userId: ctx.user.id, title: text.slice(0, 60), mode: b.mode ?? 'doubt', updatedAt: nowIso(), messageCount: 0 };
       convs.unshift(conv);
     }
-    conv.messageCount += 2;
-    conv.updatedAt = nowIso();
-    const remainingToday = LUMI_DAILY_LIMIT - ctx.st.lumiUsedToday;
-    if (BLOCKED.test(text))
-      return json<T.LumiMessageResponse>({ conversationId: conv.id, messageId: uid('msg'), answer: "Let's talk about that with your teacher. I've let them know you have a question. 💛", sources: [], flagged: true, remainingToday, transcript });
-    const { answer, sources } = lumiAnswer(ctx, text);
-    const prefix = b.imageUploadId ? 'I can see a maths question in your photo: **245 + 132**.\n\n' : '';
-    return json<T.LumiMessageResponse>({ conversationId: conv.id, messageId: uid('msg'), answer: prefix + answer, sources, flagged: false, remainingToday, transcript });
+    const remainingToday = lumiLimit() - ctx.st.lumiUsedToday;
+    const flagged = BLOCKED.test(text);
+    let answer: string;
+    let sources: T.LumiSource[] = [];
+    let visual: T.LumiMessage['visual'] = null;
+    if (flagged) {
+      // Safety filter: no answer; the teacher is told (server-side escalation).
+      answer = "Let's talk about that with your teacher. I've let them know you have a question. 💛";
+      db().escalations.push({ userId: ctx.user.id, conversationId: conv.id, at: nowIso() });
+    } else {
+      const a = lumiAnswer(ctx, text);
+      ({ answer, sources } = a);
+      visual = a.visual ?? null;
+      if (b.imageUploadId) answer = `I can see a maths question in your photo: **245 + 132**.\n\n${answer}`;
+    }
+    const input = b.audioUploadId ? 'voice' : b.imageUploadId ? 'photo' : 'text';
+    const messageId = uid('msg');
+    const now = nowIso();
+    (conv.messages ??= []).push(
+      { id: uid('msg'), role: 'student', text: b.imageUploadId ? '📷 Photo question' : text, createdAt: now, sources: [], flagged, input, visual: null },
+      { id: messageId, role: 'lumi', text: answer, createdAt: now, sources, flagged, input: 'text', visual },
+    );
+    conv.messageCount = conv.messages.length;
+    conv.updatedAt = now;
+    return json<T.LumiMessageResponse>({ conversationId: conv.id, messageId, answer, sources, flagged, remainingToday, transcript, visual });
   })),
   http.post('/api/ai/lumi/escalate', authed(async (ctx, { request }) => {
     const b = await body<T.LumiEscalateRequest>(request);
@@ -694,9 +711,34 @@ export const handlers = [
     return json({ ticketId: uid('ticket'), status: 'sent' });
   })),
   http.get('/api/ai/lumi/conversations', authed((ctx) =>
-    json((db().lumiConversations[ctx.user.id] ?? []).map(({ userId: _u, ...c }) => c)))),
+    json((db().lumiConversations[ctx.user.id] ?? []).map(({ userId: _u, messages: _m, ...c }) => c)))),
+  http.delete('/api/ai/lumi/conversations', authed((ctx) => {
+    const deleted = (db().lumiConversations[ctx.user.id] ?? []).length;
+    db().lumiConversations[ctx.user.id] = [];
+    return json({ deleted });
+  })),
+  http.get('/api/ai/lumi/conversations/:id', authed((ctx, { params }) => {
+    // Only the owner can read a conversation; anyone else gets the same answer as "no such conversation".
+    const c = (db().lumiConversations[ctx.user.id] ?? []).find((x) => x.id === params.id);
+    if (!c) return err(404, 'not_found', 'Conversation not found');
+    const { userId: _u, messages = [], ...rest } = c;
+    return json<T.LumiConversationDetail>({ ...rest, messages });
+  })),
+  http.post('/api/ai/lumi/feedback', authed(async (ctx, { request }) => {
+    const b = await body<T.LumiFeedbackRequest>(request);
+    (db().lumiFeedback ??= []).push({ userId: ctx.user.id, messageId: b.messageId, helpful: b.helpful });
+    return json({ ok: true });
+  })),
+  http.post('/api/ai/lumi/notes/saved', authed(async (ctx, { request }) => {
+    const { lessonId } = await body<{ lessonId: string }>(request);
+    const denied = checkOwnership(ctx, lessonId);
+    if (denied) return denied;
+    const saved = (db().savedNotes ??= []);
+    if (!saved.some((n) => n.userId === ctx.user.id && n.lessonId === lessonId)) saved.push({ userId: ctx.user.id, lessonId });
+    return json({ saved: true });
+  })),
   http.get('/api/ai/lumi/insights', authed((ctx) =>
-    json<T.LumiInsights>({ masteryPercent: 85, doubtsAsked: 12, conceptsLearned: 8, practiceQuestions: 25, studyPlansCompleted: 3, suggestion: 'Revise Multiplication next to improve your score!', remainingToday: LUMI_DAILY_LIMIT - ctx.st.lumiUsedToday, dailyLimit: LUMI_DAILY_LIMIT }))),
+    json<T.LumiInsights>({ masteryPercent: 85, doubtsAsked: 12, conceptsLearned: 8, practiceQuestions: 25, studyPlansCompleted: 3, suggestion: 'Revise Multiplication next to improve your score!', remainingToday: lumiLimit() - ctx.st.lumiUsedToday, dailyLimit: lumiLimit() }))),
   http.get('/api/ai/lumi/study-plan', authed((ctx) => {
     const l = ctx.content.lessons.find((x) => /addition/i.test(x.title)) ?? ctx.content.lessons[0]!;
     return json<T.LumiStudyPlan>({ items: [

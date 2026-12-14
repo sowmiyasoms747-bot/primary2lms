@@ -455,6 +455,9 @@ export const LumiMessageRequestSchema = z
 
 export const LumiSourceSchema = z.object({ lessonId: id, title: z.string(), subjectName: z.string() });
 
+/** A picture from the app's own built-in set (never a URL or HTML from the AI). Unknown values are ignored. */
+export const LumiVisualSchema = z.enum(['rain-cycle', 'photosynthesis']).nullable().catch(null).default(null);
+
 export const LumiMessageResponseSchema = z.object({
   conversationId: id,
   messageId: id,
@@ -464,6 +467,7 @@ export const LumiMessageResponseSchema = z.object({
   flagged: z.boolean(),
   remainingToday: z.number().int().min(0),
   transcript: z.string().nullable(),
+  visual: LumiVisualSchema,
 });
 
 export const LumiEscalateRequestSchema = z.object({ conversationId: id, messageId: id.optional(), note: z.string().max(300).optional() });
@@ -476,6 +480,23 @@ export const LumiConversationSchema = z.object({
   updatedAt: isoDate,
   messageCount: z.number().int().min(0),
 });
+
+export const LumiMessageSchema = z.object({
+  id,
+  role: z.enum(['student', 'lumi']),
+  /** Plain text; Lumi's answers may use simple markdown (bold, lists) and are rendered with HTML disabled. */
+  text: z.string(),
+  createdAt: isoDate,
+  sources: z.array(LumiSourceSchema).default([]),
+  flagged: z.boolean().default(false),
+  /** How the question was asked: typed, a voice note (text is the transcript) or a photo. */
+  input: z.enum(['text', 'voice', 'photo']).default('text'),
+  visual: LumiVisualSchema,
+});
+
+export const LumiConversationDetailSchema = LumiConversationSchema.extend({ messages: z.array(LumiMessageSchema) });
+
+export const LumiFeedbackRequestSchema = z.object({ messageId: id, helpful: z.boolean() });
 
 export const LumiInsightsSchema = z.object({
   masteryPercent: z.number().min(0).max(100),

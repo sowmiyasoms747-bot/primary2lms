@@ -31,6 +31,28 @@ export interface StudentState {
   mustChangePassword: boolean;
 }
 
+export type LumiConversationRecord = T.LumiConversation & { userId: string; messages?: T.LumiMessage[] };
+
+/** Seeded conversations for the demo student, with real sources from their Class 3 lessons. */
+function seedLumi(): LumiConversationRecord[] {
+  const lessons = contentFor('ALS001', 3)?.lessons ?? [];
+  const src = (re: RegExp): T.LumiSource[] =>
+    lessons.filter((l) => re.test(l.title)).slice(0, 1).map((l) => ({ lessonId: l.id, title: l.title, subjectName: l.subjectName }));
+  const conv = (id: string, mode: T.LumiConversation['mode'], q: string, a: string, sources: T.LumiSource[], updatedAt: string, title = q, visual: T.LumiMessage['visual'] = null): LumiConversationRecord => ({
+    id, userId: 'S1001', title, mode, updatedAt, messageCount: 2,
+    messages: [
+      { id: `${id}-m1`, role: 'student', text: q, createdAt: updatedAt, sources: [], flagged: false, input: 'text', visual: null },
+      { id: `${id}-m2`, role: 'lumi', text: a, createdAt: updatedAt, sources, flagged: false, input: 'text', visual },
+    ],
+  });
+  return [
+    conv('conv-1', 'doubt', 'Why does it rain?', 'It rains because tiny water droplets in the clouds join together, become heavy, and fall down as rain. 🌧️', src(/water/i), at(0, 10, 24), undefined, 'rain-cycle'),
+    conv('conv-2', 'explain', 'Explain Photosynthesis in simple words.', 'Photosynthesis is how green plants make their own food. They use **sunlight**, **water** and **carbon dioxide**, and give out oxygen. 🌱', src(/plant/i), at(0, 9, 30), 'Explain Photosynthesis', 'photosynthesis'),
+    conv('conv-3', 'practice', 'Give me practice questions on addition', "Let's practise! Try this one:\n\n1. What is **245 + 132**?\n2. Add the ones first, then the tens, then the hundreds.", src(/addition/i), at(-1, 17, 15), 'Practice – Addition'),
+    conv('conv-4', 'notes', 'Give me short notes on Division', '**Division** means sharing equally.\n\n- 12 ÷ 3 = 4 means 12 shared into 3 groups gives 4 in each.\n- The answer is called the **quotient**.', [], at(-1, 16, 20)),
+  ];
+}
+
 interface DbState {
   version: 1;
   /** token -> userId (access tokens) */
@@ -40,8 +62,10 @@ interface DbState {
   examAttempts: ExamAttemptRecord[];
   submissions: SubmissionRecord[];
   uploads: Record<string, { userId: string; name: string; size: number; type: string; purpose: string; done: boolean }>;
-  lumiConversations: Record<string, (T.LumiConversation & { userId: string })[]>;
+  lumiConversations: Record<string, LumiConversationRecord[]>;
   escalations: { userId: string; conversationId: string; at: string }[];
+  lumiFeedback: { userId: string; messageId: string; helpful: boolean }[];
+  savedNotes: { userId: string; lessonId: string }[];
 }
 
 /* ------------------------------------------------------------------ static content (regenerated, deterministic) */
@@ -191,15 +215,10 @@ function fresh(): DbState {
     examAttempts: [],
     submissions: USERS.flatMap((u) => seedSubmissions(u.id, `${u.schoolId.toLowerCase()}-g${u.grade}-`)),
     uploads: {},
-    lumiConversations: {
-      S1001: [
-        { id: 'conv-1', userId: 'S1001', title: 'Why does it rain?', mode: 'doubt', updatedAt: at(0, 10, 24), messageCount: 2 },
-        { id: 'conv-2', userId: 'S1001', title: 'Explain Photosynthesis', mode: 'explain', updatedAt: at(0, 9, 20), messageCount: 2 },
-        { id: 'conv-3', userId: 'S1001', title: 'Practice – Addition', mode: 'practice', updatedAt: at(-1, 17, 15), messageCount: 6 },
-        { id: 'conv-4', userId: 'S1001', title: 'Give me short notes on Division', mode: 'notes', updatedAt: at(-1, 16, 20), messageCount: 2 },
-      ],
-    },
+    lumiConversations: { S1001: seedLumi() },
     escalations: [],
+    lumiFeedback: [],
+    savedNotes: [],
   };
 }
 

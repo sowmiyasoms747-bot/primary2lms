@@ -38,7 +38,7 @@ export default function PrimaryRoutes() {
         <Route path="live/*" element={<LivePage />} />
         <Route path="progress" element={<ProgressPage />} />
         <Route path="achievements/*" element={<AchievementsPage />} />
-        <Route path="ask-lumi" element={<AskLumiPage />} />
+        <Route path="ask-lumi/*" element={<AskLumiPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="portfolio" element={<PortfolioPage />} />

@@ -10,10 +10,12 @@ export interface MockSettings {
   gradeDelaySec: number;
   /** The first live class of the day started 5 minutes ago (so Join works at any time of day). */
   liveNow: boolean;
+  /** Ask Lumi questions per student per day (the real cap is a backend setting). */
+  lumiDailyLimit: number;
 }
 
 function load(): MockSettings {
-  const defaults: MockSettings = { latency: true, offline: false, gradeDelaySec: 20, liveNow: false };
+  const defaults: MockSettings = { latency: true, offline: false, gradeDelaySec: 20, liveNow: false, lumiDailyLimit: 20 };
   try {
     return { ...defaults, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<MockSettings>) };
   } catch {
