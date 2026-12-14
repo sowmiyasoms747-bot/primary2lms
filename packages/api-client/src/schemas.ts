@@ -530,6 +530,8 @@ export const LeaderboardSchema = z.object({
   period: z.string(),
   entries: z.array(z.object({ rank: z.number().int().positive(), displayName: z.string(), avatarUrl: z.string().nullable(), points: z.number().int(), isMe: z.boolean() })),
   me: z.object({ rank: z.number().int().positive(), points: z.number().int() }).nullable(),
+  /** True when I opted out: classmates do not see me. */
+  meHidden: z.boolean(),
 });
 
 export const CertificateSchema = z.object({
@@ -603,6 +605,8 @@ export const PreferencesSchema = z.object({
   textSize: z.enum(['normal', 'large', 'extra-large']),
   readAloud: z.boolean(),
   reducedMotion: z.boolean(),
+  /** Hide my name and points from classmates' leaderboard (I still see my own rank). */
+  leaderboardOptOut: z.boolean(),
 });
 
 export const ApiErrorBodySchema = z.object({

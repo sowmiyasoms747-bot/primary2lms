@@ -776,7 +776,7 @@ export const handlers = [
   http.get('/api/me/preferences', authed((ctx) => json(ctx.st.prefs), { allowExpired: true })),
   http.put('/api/me/preferences', authed(async (ctx, { request }) => {
     const p = await body<T.Preferences>(request);
-    ctx.st.prefs = { sound: !!p.sound, textSize: ['normal', 'large', 'extra-large'].includes(p.textSize) ? p.textSize : 'normal', readAloud: !!p.readAloud, reducedMotion: !!p.reducedMotion };
+    ctx.st.prefs = { sound: !!p.sound, textSize: ['normal', 'large', 'extra-large'].includes(p.textSize) ? p.textSize : 'normal', readAloud: !!p.readAloud, reducedMotion: !!p.reducedMotion, leaderboardOptOut: !!p.leaderboardOptOut };
     return json(ctx.st.prefs);
   }, { allowExpired: true })),
 

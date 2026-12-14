@@ -1,0 +1,63 @@
+# Gap report checklist
+
+Status of every item in `ALS-Primary-gap-report.md` (14 Dec 2026). The README status table comes from this file.
+
+**Status:**
+- **Done:** built and covered by a passing test or a manual browser check.
+- **Partial:** some of it is built; the rest is under *Still to do*.
+- **To do:** not started.
+- **Out of scope:** the gap report or the master prompt keeps it out of this frontend module.
+
+## Changes to existing screens (C1–C17)
+
+| # | Item | Status | Evidence / still to do |
+|---|---|---|---|
+| C1 | Branding: ALS, Ask Lumi | Partial | Done: title, favicon, sidebar, mobile header. Still to do: the Ask Lumi page. The fox mascot is kept (open question 2). |
+| C2 | No hard-coded demo data | Partial | Done: Home, Learning, Lessons, Quizzes and Exams load from the API. Still to do: the stub Assignments, Live, Progress, Achievements and Ask Lumi views still contain demo literals. |
+| C3 | Subjects from enrolment and entitlement | Done | `GET /api/subjects` returns the school's package. School B has 3 subjects. Empty state: "No subjects yet". |
+| C4 | Class-only leaderboard | Partial | Done: the API is class-and-section only, names are first name + initial, and opted-out classmates are left out (`leaderboardOptOut`, `meHidden`). Still to do: the Achievements page (remove the School and All Students tabs) and the opt-out switch in Settings. |
+| C5 | Live through a provider | Partial | Done: `JoinLiveButton` opens the server's `joinUrl` in a new tab. Still to do: the Live page, which must drop the fake room (screens 5–6, screen-share, open chat), and the mock provider room page. |
+| C6 | Quizzes from the server | Done | Questions, timing, scoring and history come from the API (`tests/e2e/quiz.spec.ts`). The `localStorage` history is gone. |
+| C7 | Assignments upload, statuses, feedback | To do | Next. |
+| C8 | Real video player | Done | Native player or HLS.js; resume; `video.progress` every 12 s and on pause; the mock counts 90% watched as complete (`vertical-slice.spec.ts`). Note for the backend: count watched time, not the furthest position. |
+| C9 | Server-side completion and unlocks | Done | `lesson.completed` events; the journey comes from the API; locked steps are refused with 409. |
+| C10 | Certificates with QR and verify | Partial | Done: the public `/certificates/verify/:code` page. Still to do: the certificate view with a QR code on Achievements. |
+| C11 | Virtual-only rewards | Partial | No redeem, shop or coupon wording exists. Still to check: the Achievements rewards screen when it is bound. |
+| C12 | XSS / `innerHTML` | Partial | No `innerHTML` or `dangerouslySetInnerHTML` in `src`. Still to do: Ask Lumi with safe markdown (HTML disabled) and a test. |
+| C13 | Remove the fit-to-frame zoom | Partial | Done: the 5 zoom rules are removed. Still to do: a test at 200% browser zoom and the responsive visual checks. |
+| C14 | Accessibility | Partial | Done: buttons and links, `aria-*` on journey, quiz and exam screens; reduced motion; sound off by default. Still to do: Settings (text size, read aloud) and a full WCAG pass. |
+| C15 | Asset performance | Partial | Done: WebP/AVIF, kebab-case names, unused files left out. Still to do: the build size check (first load under 3 MB). The CDN belongs to deployment (Vite `base`). |
+| C16 | Scoped CSS | Done | Styles sit under `.theme-primary`; auth pages use `.als-auth`. |
+| C17 | Componentised module | Partial | Done: `apps/web/src/modules/student/primary`, lazy routes. Still to do: delete the generated Views and `legacy.ts` once the remaining stubs are replaced. |
+
+## Missing features (M1–M16)
+
+| # | Item | Status | Evidence / still to do |
+|---|---|---|---|
+| M1 | Login and routing | Done (e2e: part) | School ID + Student ID + password; forced change; logout; expiry goes to `/login?expired=1`; band routing by `enrolledGrade`. Still to do: e2e tests for forced change, expiry and band routing. |
+| M2 | Tenant and entitlement | Done (e2e: part) | 403 for other-school data (e2e); subscription-expired screen. Still to do: e2e for the expired school. |
+| M3 | Native exams | Done | `tests/e2e/exams.spec.ts`. |
+| M4 | Ask Lumi | To do | Text, voice, photo, sources, read-aloud, daily cap (429), flagged, "Ask my teacher". |
+| M5 | Notifications | Partial | API and mock are ready. Still to do: the bell count, page and mark-read. |
+| M6 | Profile and settings | Partial | Preferences API and store are ready; sound is off by default. Still to do: the page. |
+| M7 | Portfolio | To do | |
+| M8 | Bookmarks and resume | Done | Bookmark button; Continue learning row; video resume (e2e). |
+| M9 | Teacher-assigned work | Partial | Done: Due work on Home comes from the assignments API. Still to do: the Assignments page. |
+| M10 | Approved recordings only | Partial | Done: the mock gives a `recordingId` only for approved recordings (one unapproved session is seeded). Still to do: the recordings list on the Live page. |
+| M11 | Learning events | Partial | The client sends `lesson.completed` and `video.progress`. The server derives `attempt.submitted` and `xp.awarded` from submit calls; the frontend never sends XP. Still to do: document this in `docs/api-contract.md`. |
+| M12 | States on every screen | Partial | Done on the bound pages. Still to do: the remaining pages and error-state e2e tests. |
+| M13 | PWA | To do | Manifest, icons, app-shell service worker (live mode only), install prompt. |
+| M14 | Mobile offline downloads | Out of scope | Flutter app only. |
+| M15 | Promotion to Class 6 | Partial | Done: a Class 6 student (Meera) goes to the Middle placeholder. Still to do: show Primary history read-only, through the Portfolio API, on that placeholder. |
+| M16 | Tests | Partial | 6 Playwright e2e tests pass. Still to do: Vitest units, automated visual regression, access-denial for another student, error states. |
+
+## Open questions: defaults used until confirmed
+
+| # | Question | Default in this build |
+|---|---|---|
+| 2 | Fox or hedgehog | Fox kept (blueprint: "retain mascot"). |
+| 3 | Frontend stack | React 18 + TypeScript + Vite, as the master prompt says. |
+| 4 | Live provider | Provider-neutral `joinUrl` opened in a new tab; no in-app SDK. |
+| 5 | Ask Lumi settings | Voice and photo behind the `lumiVoice` and `lumiPhoto` flags from the session; daily cap from the API. |
+| 6 | Leaderboard policy | Class-only, first name + initial, ranks shown, with opt-out. |
+| 7 | Subjects per board | Mock School A includes Tamil and Art & Craft; School B does not. The real list comes from the package API. |

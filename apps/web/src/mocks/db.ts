@@ -105,12 +105,12 @@ export function liveSessionsFor(user: MockUser): (T.LiveSession & { schoolId: st
   const p = `${user.schoolId.toLowerCase()}-g${user.grade}-`;
   const sub = (k: string) => c.subjects.find((s) => s.theme === k) ?? c.subjects[0]!;
   const cls = `Class ${user.grade}`;
-  const mk = (id: string, k: string, title: string, chapter: number, day: number, h: number, m: number, status: T.LiveSession['status'], extra: Partial<T.LiveSession> = {}) => {
+  const mk = (id: string, k: string, title: string, chapter: number, day: number, h: number, m: number, status: T.LiveSession['status'], { recordingApproved, ...extra }: Partial<T.LiveSession> & { recordingApproved?: boolean } = {}) => {
     const s = sub(k);
     return {
       id: `${p}${id}`, schoolId: user.schoolId, title, subjectId: s.id, subjectName: s.name, subjectTheme: s.theme,
       classLabel: `${cls} • Chapter ${chapter}`, teacherName: TEACHER, startsAt: at(day, h, m), endsAt: at(day, h, m + 45),
-      status, reminderSet: false, attended: status === 'completed', recordingId: status === 'completed' ? `${p}rec-${id}` : null,
+      status, reminderSet: false, attended: status === 'completed', recordingId: status === 'completed' && recordingApproved !== false ? `${p}rec-${id}` : null,
       topicPreview: null, ...extra,
     };
   };
@@ -121,6 +121,8 @@ export function liveSessionsFor(user: MockUser): (T.LiveSession & { schoolId: st
     mk('done-maths', 'maths', 'Maths – Addition', 2, -1, 11, 0, 'completed'),
     mk('done-english', 'english', 'English – Grammar', 1, -2, 15, 0, 'completed'),
     mk('done-science', 'science', 'Science – Plants', 3, -3, 11, 0, 'completed'),
+    // Teacher has not approved this recording yet, so the server sends no recordingId.
+    mk('done-evs', 'evs', 'EVS – Water', 2, -4, 11, 0, 'completed', { recordingApproved: false }),
   ];
 }
 
@@ -138,7 +140,7 @@ function freshStudent(u: MockUser): StudentState {
     bookmarks: isDemo ? ['numbers-place-value-1'] : [],
     points: isDemo ? 1250 : 400,
     stars: isDemo ? 320 : 90,
-    prefs: { sound: false, textSize: 'normal', readAloud: false, reducedMotion: false },
+    prefs: { sound: false, textSize: 'normal', readAloud: false, reducedMotion: false, leaderboardOptOut: false },
     readNotifications: [],
     lumiUsedToday: 0,
     lumiDay: new Date().toDateString(),
@@ -292,12 +294,12 @@ export function leaderboardFor(user: MockUser): T.Leaderboard {
   const me = student(user.id);
   const others = user.id === 'S1001'
     ? DEMO_LEADERBOARD.filter((r) => r.name !== '__me__')
-    : USERS.filter((u) => u.schoolId === user.schoolId && u.grade === user.grade && u.id !== user.id).map((u) => ({ name: displayName(u), avatar: null as string | null, points: student(u.id).points }));
+    : USERS.filter((u) => u.schoolId === user.schoolId && u.grade === user.grade && u.section === user.section && u.id !== user.id && !student(u.id).prefs.leaderboardOptOut).map((u) => ({ name: displayName(u), avatar: null as string | null, points: student(u.id).points }));
   const rows = [...others.map((o) => ({ displayName: o.name, avatarUrl: o.avatar, points: o.points, isMe: false })), { displayName: displayName(user), avatarUrl: user.avatar, points: me.points, isMe: true }]
     .sort((a, b) => b.points - a.points)
     .map((r, i) => ({ ...r, rank: i + 1 }));
   const mine = rows.find((r) => r.isMe)!;
-  return { className: `Class ${user.grade}${user.section}`, period: 'This week', entries: rows, me: { rank: mine.rank, points: mine.points } };
+  return { className: `Class ${user.grade}${user.section}`, period: 'This week', entries: rows, me: { rank: mine.rank, points: mine.points }, meHidden: me.prefs.leaderboardOptOut };
 }
 
 export function certificatesFor(user: MockUser): T.Certificate[] {

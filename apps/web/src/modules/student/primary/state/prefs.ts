@@ -3,7 +3,7 @@ import type { Preferences } from '@als/api-client';
 
 // Local mirror of GET/PUT /api/me/preferences so sound and motion helpers can read it synchronously.
 // Defaults are the safe ones: sound OFF until the child turns it on.
-export const DEFAULT_PREFS: Preferences = { sound: false, textSize: 'normal', readAloud: false, reducedMotion: false };
+export const DEFAULT_PREFS: Preferences = { sound: false, textSize: 'normal', readAloud: false, reducedMotion: false, leaderboardOptOut: false };
 
 interface PrefsState {
   prefs: Preferences;
