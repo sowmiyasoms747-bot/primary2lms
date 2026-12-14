@@ -757,3 +757,8 @@ html.theme-primary.als-reduced-motion *::after {
 .theme-primary .als-video-error { position: absolute; inset: auto 16px 16px; z-index: 3; padding: 10px 14px; border-radius: 12px; background: #fee2e2; color: #991b1b; font-weight: 800; }
 .theme-primary .als-challenge-hint { margin: 10px 0 0; font-weight: 800; color: #b45309; text-align: center; }
 .theme-primary a.breadcrumb-step-link, .theme-primary a.breadcrumb-link { text-decoration: none; }
+
+/* ---------- Quizzes ---------- */
+.theme-primary a.qz-crumb-link, .theme-primary a.qz-view-btn { text-decoration: none; }
+.theme-primary a.qz-btn { display: inline-flex; align-items: center; justify-content: center; }
+.theme-primary .als-quiz-explain { margin: 12px auto 0; max-width: 720px; padding: 10px 16px; border-radius: 14px; background: #fff7ed; color: #7c2d12; font-weight: 800; }
