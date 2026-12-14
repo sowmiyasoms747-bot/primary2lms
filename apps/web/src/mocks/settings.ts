@@ -8,10 +8,12 @@ export interface MockSettings {
   offline: boolean;
   /** Seconds before a submitted assignment shows the (mock) teacher's marks. */
   gradeDelaySec: number;
+  /** The first live class of the day started 5 minutes ago (so Join works at any time of day). */
+  liveNow: boolean;
 }
 
 function load(): MockSettings {
-  const defaults: MockSettings = { latency: true, offline: false, gradeDelaySec: 20 };
+  const defaults: MockSettings = { latency: true, offline: false, gradeDelaySec: 20, liveNow: false };
   try {
     return { ...defaults, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<MockSettings>) };
   } catch {

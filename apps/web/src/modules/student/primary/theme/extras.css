@@ -811,3 +811,16 @@ html.theme-primary.als-reduced-motion *::after {
 .theme-primary .als-asg-upload-actions .btn-review-answers { width: auto; flex: 1 1 140px; padding: 8px 14px; font-size: 0.95rem; }
 .theme-primary p.score-box-big { white-space: nowrap; margin: 0; }
 .theme-primary .result-stats-col .als-teacher-comment { padding: 12px 16px; border-radius: 16px; background: #fff; border: 1.5px solid #e9d5ff; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
+
+/* ---------- Live classes (data-bound) ---------- */
+.theme-primary .als-plain-link { color: inherit; text-decoration: none; }
+.theme-primary .als-plain-link:hover { text-decoration: underline; }
+.theme-primary .als-prep-note { display: block; font-size: 0.85rem; font-weight: 700; color: #64748b; }
+.theme-primary .als-prep-bad { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; color: #b91c1c; font-weight: 900; }
+.theme-primary .als-rec-video { width: 100%; height: 100%; display: block; border-radius: inherit; background: #000; object-fit: contain; }
+.theme-primary .als-rec-pending { font-weight: 800; font-size: 0.85rem; color: #64748b; }
+.theme-primary a.btn-live-join-green, .theme-primary a.btn-history-view-watch, .theme-primary a.btn-live-action-card, .theme-primary a.history-tab-pill, .theme-primary a.doc-download-row, .theme-primary a.btn-join-details { text-decoration: none; }
+.theme-primary a.doc-download-row { color: inherit; }
+.theme-primary dl.live-meta-list, .theme-primary .live-meta-list dd { margin: 0; }
+.theme-primary h1.section-title-bold { font-size: 1.5em; margin: 0.83em 0; } /* the demo used an h2 here */
+.theme-primary .prep-row-left > span { text-align: left; }

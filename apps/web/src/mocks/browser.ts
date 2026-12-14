@@ -6,9 +6,10 @@ import { updateMockSettings } from './settings';
 
 export async function startMockApi(): Promise<void> {
   const params = new URLSearchParams(window.location.search);
-  // Test/review switches: ?mock-latency=0, ?mock-offline=1, ?mock-grade-delay=0, plus scenarios in db.ts.
+  // Test/review switches: ?mock-latency=0, ?mock-offline=1, ?mock-grade-delay=0, ?mock-live-now=1, plus scenarios in db.ts.
   if (params.has('mock-latency')) updateMockSettings({ latency: params.get('mock-latency') !== '0' });
   if (params.has('mock-offline')) updateMockSettings({ offline: params.get('mock-offline') === '1' });
+  if (params.has('mock-live-now')) updateMockSettings({ liveNow: params.get('mock-live-now') === '1' });
   if (params.has('mock-grade-delay')) updateMockSettings({ gradeDelaySec: Number(params.get('mock-grade-delay')) || 0 });
   applyScenario(params);
   const worker = setupWorker(...handlers);

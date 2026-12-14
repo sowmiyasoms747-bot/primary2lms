@@ -13,10 +13,10 @@ Status of every item in `ALS-Primary-gap-report.md` (14 Dec 2026). The README st
 | # | Item | Status | Evidence / still to do |
 |---|---|---|---|
 | C1 | Branding: ALS, Ask Lumi | Partial | Done: title, favicon, sidebar, mobile header. Still to do: the Ask Lumi page. The fox mascot is kept (open question 2). |
-| C2 | No hard-coded demo data | Partial | Done: Home, Learning, Lessons, Quizzes and Exams load from the API. Still to do: the stub Live, Progress, Achievements and Ask Lumi views still contain demo literals. |
+| C2 | No hard-coded demo data | Partial | Done: Home, Learning, Lessons, Quizzes and Exams load from the API. Still to do: the stub Progress, Achievements and Ask Lumi views still contain demo literals. |
 | C3 | Subjects from enrolment and entitlement | Done | `GET /api/subjects` returns the school's package. School B has 3 subjects. Empty state: "No subjects yet". |
 | C4 | Class-only leaderboard | Partial | Done: the API is class-and-section only, names are first name + initial, and opted-out classmates are left out (`leaderboardOptOut`, `meHidden`). Still to do: the Achievements page (remove the School and All Students tabs) and the opt-out switch in Settings. |
-| C5 | Live through a provider | Partial | Done: `JoinLiveButton` opens the server's `joinUrl` in a new tab. Still to do: the Live page, which must drop the fake room (screens 5–6, screen-share, open chat), and the mock provider room page. |
+| C5 | Live through a provider | Done | The join API's `joinUrl` opens in a new tab with no opener; the demo's in-app room (screens 5–6: camera grid, screen-share, open chat) is removed; the get-ready screen says camera off and mic muted when joining; `public/mock-live-room.html` stands in for the provider; reminders are saved by the API (`tests/e2e/live.spec.ts`). |
 | C6 | Quizzes from the server | Done | Questions, timing, scoring and history come from the API (`tests/e2e/quiz.spec.ts`). The `localStorage` history is gone. |
 | C7 | Assignments upload, statuses, feedback | Done | Signed-URL upload with progress, cancel and retry; client checks for type, size and count (the server checks again); camera capture; To Do / In Review / Graded; marks, teacher feedback, answer review; one hand-in with an idempotency key (`tests/e2e/assignments.spec.ts`). The demo's "Try Again" is removed (one submission per assignment). |
 | C8 | Real video player | Done | Native player or HLS.js; resume; `video.progress` every 12 s and on pause; the mock counts 90% watched as complete (`vertical-slice.spec.ts`). Note for the backend: count watched time, not the furthest position. |
@@ -43,7 +43,7 @@ Status of every item in `ALS-Primary-gap-report.md` (14 Dec 2026). The README st
 | M7 | Portfolio | To do | |
 | M8 | Bookmarks and resume | Done | Bookmark button; Continue learning row; video resume (e2e). |
 | M9 | Teacher-assigned work | Done | Due work on Home and the Assignments pages come from `GET /api/assignments/mine`. |
-| M10 | Approved recordings only | Partial | Done: the mock gives a `recordingId` only for approved recordings (one unapproved session is seeded). Still to do: the recordings list on the Live page. |
+| M10 | Approved recordings only | Done | Only sessions with a `recordingId` (teacher-approved) can be watched; others show "Recording not shared yet". Plays from the API URL in a native `<video>` with controls (e2e). |
 | M11 | Learning events | Partial | The client sends `lesson.completed` and `video.progress`. The server derives `attempt.submitted` and `xp.awarded` from submit calls; the frontend never sends XP. Still to do: document this in `docs/api-contract.md`. |
 | M12 | States on every screen | Partial | Done on the bound pages. Still to do: the remaining pages and error-state e2e tests. |
 | M13 | PWA | To do | Manifest, icons, app-shell service worker (live mode only), install prompt. |

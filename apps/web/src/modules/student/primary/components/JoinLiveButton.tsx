@@ -4,7 +4,8 @@ import { showModal } from '../state/modal';
 import { playSound } from '../fx/sound';
 
 function joinErrorText(e: ApiError) {
-  if (e.kind === 'conflict') return "This class hasn't started yet. You can join 10 minutes before it begins.";
+  // 409: not started yet or already ended. The server's message says which (with the start time).
+  if (e.kind === 'conflict') return e.message || "This class isn't open right now.";
   if (e.kind === 'offline') return "You're offline. Check your internet and try again.";
   if (e.kind === 'forbidden') return 'This class is for another class or school.';
   return "We couldn't open the class. Please try again.";

@@ -3,10 +3,11 @@
 import type * as T from '@als/api-client';
 import {
   SCHOOLS, USERS, buildContent, seedExams, seedAssignments, seedSubmissions, at, BADGES, EARNED_BADGE_DAYS, CERTIFICATES,
-  TEACHER, DEMO_LEADERBOARD, displayName,
+  TEACHER, DEMO_LEADERBOARD, displayName, toIso,
   type ContentSet, type MockUser, type School, type QuizAttemptRecord, type ExamRecord, type ExamAttemptRecord,
   type AssignmentRecord, type SubmissionRecord,
 } from './seed';
+import { mockSettings } from './settings';
 
 const KEY = 'als-mock-db-v1';
 
@@ -115,7 +116,9 @@ export function liveSessionsFor(user: MockUser): (T.LiveSession & { schoolId: st
     };
   };
   return [
-    mk('live-maths', 'maths', 'Maths – Addition', 2, 0, 16, 0, 'upcoming', { topicPreview: '234 + 125 = ?' }),
+    mockSettings.liveNow
+      ? { ...mk('live-maths', 'maths', 'Maths – Addition', 2, 0, 16, 0, 'upcoming', { topicPreview: '234 + 125 = ?' }), startsAt: toIso(new Date(Date.now() - 5 * 60_000)), endsAt: toIso(new Date(Date.now() + 40 * 60_000)) }
+      : mk('live-maths', 'maths', 'Maths – Addition', 2, 0, 16, 0, 'upcoming', { topicPreview: '234 + 125 = ?' }),
     mk('live-english', 'english', 'English – Grammar', 1, 0, 17, 0, 'upcoming'),
     mk('live-science', 'science', 'Science – Plants', 3, 1, 11, 0, 'upcoming'),
     mk('done-maths', 'maths', 'Maths – Addition', 2, -1, 11, 0, 'completed'),
