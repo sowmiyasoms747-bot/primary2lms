@@ -132,7 +132,7 @@ New screens with no original (Stage 4): `/exams/*`, `/notifications`, `/profile`
 1. **XSS** — `app.js:2254` inserts chat input via `innerHTML`. Fixed.
 2. Nav click handled twice (delegated + direct handler) → double `pop` sound. Fixed.
 3. Mobile (390 px): chapter journey scroll clips islands 4 and 5 (see `reference/mobile/journey-1.png`). Fixed in the responsive layout; noted as an intentional diff.
-4. Progress sub-screens 5–8 render largely unstyled (missing CSS for their markup). Kept for parity in Stage 1; flagged for design review.
+4. Progress sub-screens 5–9 render largely unstyled (missing CSS for their markup; the milestone trophy is cropped and reads "Quiz Complete"). Kept for parity in Stage 1. Fixed when Progress was bound to the API: styled with the demo's own parts (stat boxes, subject bar colours, check circles, buttons) and a plain trophy; intentional diff.
 5. Clickable `<div>`s (islands, subject tiles, planks, assignment rows, fox) with no keyboard access. Converted to `<button>`/`<a>` in Stage 5 without changing look.
 6. Sound on by default; no reduced-motion handling for confetti/bobbing.
 7. Inconsistent figures and names (section 3).

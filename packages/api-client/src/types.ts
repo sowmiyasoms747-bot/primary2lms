@@ -26,6 +26,9 @@ export type ProgressEvent = z.infer<typeof S.ProgressEventSchema>;
 export type ProgressEventResult = z.infer<typeof S.ProgressEventResultSchema>;
 export type Progress = z.infer<typeof S.ProgressSchema>;
 export type SubjectProgress = z.infer<typeof S.SubjectProgressSchema>;
+export type ReportPeriod = z.infer<typeof S.ReportPeriodSchema>;
+export type ProgressReport = z.infer<typeof S.ProgressReportSchema>;
+export type ProgressActivityKind = z.infer<typeof S.ProgressActivityKindSchema>;
 
 export type QuizMode = z.infer<typeof S.QuizModeSchema>;
 export type QuizSummary = z.infer<typeof S.QuizSummarySchema>;

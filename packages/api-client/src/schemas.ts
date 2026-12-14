@@ -197,13 +197,16 @@ export const SubjectProgressSchema = z.object({
   percent: z.number().min(0).max(100),
   chaptersDone: z.number().int().min(0),
   chaptersTotal: z.number().int().min(0),
-  avgQuizScore: z.number().min(0),
+  /** Average quiz score in this subject, scaled to avgQuizOutOf; null before the first quiz. */
+  avgQuizScore: z.number().min(0).nullable(),
   avgQuizOutOf: z.number().positive(),
   assignmentsDone: z.number().int().min(0),
   assignmentsTotal: z.number().int().min(0),
   liveAttended: z.number().int().min(0),
   liveTotal: z.number().int().min(0),
 });
+
+export const ProgressActivityKindSchema = z.enum(['lesson', 'live', 'assignment', 'quiz', 'exam']);
 
 export const ProgressSchema = z.object({
   overallPercent: z.number().min(0).max(100),
@@ -212,19 +215,28 @@ export const ProgressSchema = z.object({
   assignments: z.object({ done: z.number().int(), total: z.number().int() }),
   liveClasses: z.object({ done: z.number().int(), total: z.number().int() }),
   subjects: z.array(SubjectProgressSchema),
-  report: z.object({
-    period: z.enum(['weekly', 'monthly', 'term']),
-    subjectScores: z.array(z.object({ name: z.string(), percent: z.number() })),
-    overallScore: z.number(),
-    changeVsLastPeriod: z.number(),
-  }),
   streak: z.object({
     days: z.number().int().min(0),
     week: z.array(z.object({ day: z.string(), done: z.boolean() })),
-    todayChecklist: z.array(z.object({ label: z.string(), done: z.boolean() })),
+    /** What the student has done today (server time zone of the school). */
+    todayChecklist: z.array(z.object({ kind: ProgressActivityKindSchema, label: z.string(), done: z.boolean() })),
   }),
-  activity: z.array(z.object({ id, kind: z.enum(['lesson', 'live', 'assignment', 'quiz', 'exam']), title: z.string(), at: isoDate })),
+  /** Most recent first; at most 20 items. */
+  activity: z.array(z.object({ id, kind: ProgressActivityKindSchema, title: z.string(), at: isoDate })),
   insights: z.array(z.object({ tone: z.enum(['good', 'improve', 'tip']), text: z.string() })),
+  /** Highest overall-completion milestone reached (25/50/75/100), or null before the first one. */
+  milestone: z.object({ percent: z.number().int().min(0).max(100), reachedAt: isoDate }).nullable(),
+});
+
+export const ReportPeriodSchema = z.enum(['weekly', 'monthly', 'term']);
+
+export const ProgressReportSchema = z.object({
+  period: ReportPeriodSchema,
+  /** Average of graded quiz, exam and assignment scores in the period, per subject. null = nothing graded yet. */
+  subjectScores: z.array(z.object({ subjectId: id, name: z.string(), theme: z.string(), percent: z.number().min(0).max(100).nullable() })),
+  overallScore: z.number().min(0).max(100).nullable(),
+  /** Percentage-point change against the previous period; null when there is nothing to compare with. */
+  changeVsLastPeriod: z.number().nullable(),
 });
 
 /* ------------------------------------------------------------------ Quizzes */

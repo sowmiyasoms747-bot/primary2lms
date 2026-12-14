@@ -13,7 +13,7 @@ Status of every item in `ALS-Primary-gap-report.md` (14 Dec 2026). The README st
 | # | Item | Status | Evidence / still to do |
 |---|---|---|---|
 | C1 | Branding: ALS, Ask Lumi | Done | Title, favicon, sidebar, mobile header, and the Ask Lumi pages (new "Ask Lumi" wooden sign made from the demo sign by `scripts/make-lumi-sign.mjs`; crumbs and headings say Ask Lumi / Lumi). The fox mascot is kept (open question 2). |
-| C2 | No hard-coded demo data | Partial | Done: Home, Learning, Lessons, Quizzes and Exams load from the API. Ask Lumi loads conversations, answers, practice, notes, study plan and insights from the API. Still to do: the stub Progress view still contains demo literals. |
+| C2 | No hard-coded demo data | Done | Every screen ported from the demo loads from the API: Home, Learning, Lessons, Quizzes, Exams, Assignments, Live, Achievements, Ask Lumi and Progress (overall, per subject, report by period, streak checklist, activity, insights, milestone). Subjects with no quizzes show "No quizzes yet"; a report with nothing marked shows an empty state, never demo figures. Notifications, Profile and Portfolio are new screens, still placeholders (M5–M7). |
 | C3 | Subjects from enrolment and entitlement | Done | `GET /api/subjects` returns the school's package. School B has 3 subjects. Empty state: "No subjects yet". |
 | C4 | Class-only leaderboard | Partial | Done: the Achievements leaderboard shows the class and section only (School and All Students tabs removed); names are first name + initial; opted-out classmates are left out by the API; the page links to the opt-out (e2e). Still to do: the opt-out switch on the Settings page. |
 | C5 | Live through a provider | Done | The join API's `joinUrl` opens in a new tab with no opener; the demo's in-app room (screens 5–6: camera grid, screen-share, open chat) is removed; the get-ready screen says camera off and mic muted when joining; `public/mock-live-room.html` stands in for the provider; reminders are saved by the API (`tests/e2e/live.spec.ts`). |
@@ -28,7 +28,7 @@ Status of every item in `ALS-Primary-gap-report.md` (14 Dec 2026). The README st
 | C14 | Accessibility | Partial | Done: buttons and links, `aria-*` on journey, quiz and exam screens; reduced motion; sound off by default. Still to do: Settings (text size, read aloud) and a full WCAG pass. |
 | C15 | Asset performance | Partial | Done: WebP/AVIF, kebab-case names, unused files left out. Still to do: the build size check (first load under 3 MB). The CDN belongs to deployment (Vite `base`). |
 | C16 | Scoped CSS | Done | Styles sit under `.theme-primary`; auth pages use `.als-auth`. |
-| C17 | Componentised module | Partial | Done: `apps/web/src/modules/student/primary`, lazy routes. Still to do: delete the generated Views and `legacy.ts` once the remaining stubs are replaced. |
+| C17 | Componentised module | Done | `apps/web/src/modules/student/primary`, one lazy route per view with nested routes per screen. The generated static Views, `legacy.ts` and `useScreen` are deleted; screens navigate by URL. |
 
 ## Missing features (M1–M16)
 

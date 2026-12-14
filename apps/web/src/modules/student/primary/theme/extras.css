@@ -823,7 +823,7 @@ html.theme-primary.als-reduced-motion *::after {
 .theme-primary a.btn-live-join-green, .theme-primary a.btn-history-view-watch, .theme-primary a.btn-live-action-card, .theme-primary a.history-tab-pill, .theme-primary a.doc-download-row, .theme-primary a.btn-join-details { text-decoration: none; }
 .theme-primary a.doc-download-row { color: inherit; }
 .theme-primary dl.live-meta-list, .theme-primary .live-meta-list dd { margin: 0; }
-.theme-primary h1.section-title-bold { font-size: 1.5em; margin: 0.83em 0; } /* the demo used an h2 here */
+.theme-primary h1.section-title-bold { font-size: 1.5em; } /* the demo used an h2 here (margins come from the demo's reset) */
 .theme-primary .prep-row-left > span { text-align: left; }
 
 /* ---------- Achievements (data-bound) ---------- */
@@ -923,3 +923,124 @@ html.theme-primary.als-reduced-motion *::after {
 .theme-primary .ai-chat-interface-card .ai-chat-input-row { padding-left: 84px; }
 .theme-primary .ai-chat-interface-card .quiz-fox-reading-corner { pointer-events: none; }
 @media (max-width: 600px) { .theme-primary .ai-chat-interface-card .ai-chat-input-row { padding-left: 14px; } }
+
+/* ---------------------------------------------------------------- Progress
+   Screens 1–4 use the demo's own CSS. The demo shipped screens 5–9 without styles for their markup
+   (docs/primary-audit.md §5.4); the rules below style them with the demo's existing parts:
+   the white stat boxes, the subject bar colours, the check circles and the orange/green buttons. */
+.theme-primary #view-progress a.subj-prog-row,
+.theme-primary #view-progress a.btn-start-quiz-orange,
+.theme-primary #view-progress a.btn-start-quiz-green-giant { text-decoration: none; }
+.theme-primary #view-progress a.btn-start-quiz-orange,
+.theme-primary #view-progress a.btn-start-quiz-green-giant { display: inline-block; }
+.theme-primary h1.quiz-class-badge-pill { font-size: inherit; margin: 0 0 18px; }
+.theme-primary .als-prog-milestone-link { margin: 18px 0 0; text-align: center; }
+
+/* 5 · Performance report */
+.theme-primary .report-period-pill-bar { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.theme-primary .period-pill {
+  border: 1.5px solid #e2e8f0; background: #f8fafc; color: #475569; border-radius: 999px; padding: 7px 18px;
+  font: 800 0.9rem var(--font-display); cursor: pointer; transition: transform 0.15s ease;
+}
+.theme-primary .period-pill:hover { transform: translateY(-1px); }
+.theme-primary .period-pill.active-period {
+  background: linear-gradient(180deg, #8b5cf6, #7c3aed); border-color: #7c3aed; color: #fff;
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.3);
+}
+.theme-primary .perf-report-body { display: grid; grid-template-columns: 1fr 240px; gap: 24px; align-items: stretch; }
+.theme-primary .perf-report-body[aria-busy='true'] { opacity: 0.6; }
+.theme-primary .barchart-card,
+.theme-primary .overall-score-card {
+  background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 16px 20px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+.theme-primary .chart-header-title { margin: 0 0 12px; font: 900 1rem var(--font-display); color: #1e144a; }
+.theme-primary .barchart-bars-row { display: flex; justify-content: space-around; align-items: flex-end; gap: 12px; height: 220px; }
+.theme-primary .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; flex: 1; max-width: 90px; }
+.theme-primary .bar-top-val { font: 900 0.9rem var(--font-display); color: #1e144a; }
+.theme-primary .bar-stick-track { flex: 1; width: 38px; display: flex; align-items: flex-end; background: #eef2f7; border-radius: 12px; overflow: hidden; }
+.theme-primary .bar-stick { width: 100%; border-radius: 12px 12px 0 0; transition: height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.theme-primary .bar-purple { background: linear-gradient(180deg, #8b5cf6, #7c3aed); }
+.theme-primary .bar-orange { background: linear-gradient(180deg, #f59e0b, #d97706); }
+.theme-primary .bar-cyan { background: linear-gradient(180deg, #3b82f6, #2563eb); }
+.theme-primary .bar-green { background: linear-gradient(180deg, #22c55e, #16a34a); }
+.theme-primary .bar-yellow { background: linear-gradient(180deg, #facc15, #eab308); }
+.theme-primary .bar-pink { background: linear-gradient(180deg, #f472b6, #db2777); }
+.theme-primary .bar-sub-label { font: 800 0.85rem var(--font-display); color: #475569; text-align: center; }
+.theme-primary .overall-score-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+.theme-primary .score-card-sub { font: 800 0.95rem var(--font-display); color: #64748b; }
+.theme-primary .overall-score-star-wrap { display: flex; align-items: center; gap: 8px; }
+.theme-primary .star-gold { font-size: 2rem; }
+.theme-primary .overall-score-number { margin: 0; font: 900 2.6rem var(--font-display); color: #1e144a; }
+.theme-primary .score-gain-pill {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #15803d; border-radius: 999px; padding: 6px 14px; font: 900 0.85rem var(--font-display);
+}
+.theme-primary .score-gain-pill.als-score-down { background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #c2410c; }
+
+/* 6 · Streak */
+.theme-primary .streak-display-card { padding-bottom: 110px; }
+.theme-primary .streak-body-split { display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: center; }
+.theme-primary .streak-calendar-badge {
+  display: flex; flex-direction: column; align-items: center; padding: 18px 10px; border-radius: 24px;
+  background: linear-gradient(180deg, #fff7ed, #ffedd5); border: 2px solid #fdba74; box-shadow: 0 10px 22px rgba(234, 88, 12, 0.18);
+}
+.theme-primary .cal-badge-flame { font-size: 2.6rem; line-height: 1; }
+.theme-primary .streak-giant-days { margin: 4px 0 0; font: 900 3.6rem/1 var(--font-display); color: #ea580c; }
+.theme-primary .streak-giant-label { font: 900 1rem var(--font-display); color: #9a3412; }
+.theme-primary .als-streak-list { display: flex; flex-direction: column; gap: 10px; }
+.theme-primary .streak-check-item.als-check-todo .check-circ { background: #e2e8f0; }
+.theme-primary .streak-check-item.als-check-todo { color: #64748b; }
+
+/* 7 · Activity */
+.theme-primary .activity-timeline-list { display: flex; flex-direction: column; gap: 10px; }
+.theme-primary .timeline-row {
+  display: flex; align-items: center; gap: 14px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 10px 16px;
+}
+.theme-primary .timeline-left-badge {
+  width: 38px; height: 38px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900;
+}
+.theme-primary .timeline-info { flex: 1; min-width: 0; }
+.theme-primary .timeline-title { font: 800 0.95rem var(--font-display); color: #1e144a; }
+.theme-primary .timeline-time { font: 700 0.82rem var(--font-display); color: #64748b; white-space: nowrap; }
+
+/* 8 · Insights */
+.theme-primary .insights-card-wrap { padding-bottom: 110px; }
+.theme-primary .insights-body-layout { display: grid; grid-template-columns: 160px 1fr; gap: 28px; align-items: center; }
+.theme-primary .insights-bulb-circle {
+  width: 140px; height: 140px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle, #fef9c3 0%, #fde68a 70%); box-shadow: 0 0 0 10px rgba(250, 204, 21, 0.18), 0 12px 26px rgba(234, 179, 8, 0.3);
+}
+.theme-primary .bulb-giant { font-size: 4rem; }
+.theme-primary .insights-list-col { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.theme-primary .als-insight-list { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.theme-primary .insight-row-item {
+  display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 16px;
+  font: 800 0.9rem var(--font-display); color: #334155;
+}
+.theme-primary .insight-row-item.als-insight-improve { background: #fff7ed; border-color: #fed7aa; }
+.theme-primary .alert-circ { width: 24px; text-align: center; }
+
+/* 9 · Milestone */
+.theme-primary .milestone-celebration-card { text-align: center; padding-bottom: 40px; }
+.theme-primary .milestone-celebration-card .trophy-completed-img { height: 120px; }
+.theme-primary .chapter-completed-ribbon-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+.theme-primary .milestone-headline { margin: 0 0 20px; font: 900 1.5rem var(--font-display); color: #1e144a; }
+
+@media (max-width: 768px) {
+  .theme-primary .perf-report-body,
+  .theme-primary .streak-body-split,
+  .theme-primary .insights-body-layout { grid-template-columns: 1fr; }
+  .theme-primary .streak-calendar-badge,
+  .theme-primary .insights-bulb-circle { justify-self: center; }
+  .theme-primary .barchart-bars-row { height: 180px; gap: 6px; }
+  .theme-primary .bar-stick-track { width: 28px; }
+  .theme-primary .timeline-row { flex-wrap: wrap; }
+  .theme-primary .timeline-time { width: 100%; padding-left: 52px; }
+  /* No room for a corner fox on phones: it sits under the content instead of over it. */
+  .theme-primary .streak-display-card,
+  .theme-primary .insights-card-wrap { padding-bottom: 24px; }
+  .theme-primary #view-progress .quiz-fox-reading-corner { position: static !important; display: block; margin: 14px auto 0; width: 80px !important; } /* demo rule is !important */
+}
+.theme-primary #view-progress a.subj-prog-row { color: inherit; }
+.theme-primary .bar-tamil { background: linear-gradient(90deg, #facc15, #eab308); }
+.theme-primary .bar-art { background: linear-gradient(90deg, #f472b6, #db2777); }
+.theme-primary a.quiz-subject-card { text-decoration: none; }

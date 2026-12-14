@@ -173,6 +173,77 @@ function streakWeek(days: number) {
   return names.map((day, i) => ({ day, done: i <= todayIdx && i > todayIdx - days }));
 }
 
+/* ---------- progress helpers ---------- */
+type GradedScore = { subjectId: string; kind: 'quiz' | 'exam' | 'assignment'; pct: number; t: number };
+
+/** Older graded work for the demo student in the subjects the seeded quizzes do not cover, so reports have a history. */
+function seededScoreHistory(ctx: Ctx): GradedScore[] {
+  if (ctx.user.id !== 'S1001') return [];
+  const sid = (k: string) => ctx.content.subjects.find((s) => s.theme === k)?.id;
+  const rows: [string, number, number][] = [
+    ['english', 78, -2], ['science', 72, -3], ['evs', 90, -2],
+    ['english', 70, -9], ['science', 66, -10], ['evs', 84, -9],
+    ['maths', 76, -40], ['english', 70, -40], ['science', 65, -41], ['evs', 80, -41],
+  ];
+  return rows.flatMap(([k, pct, day]) => {
+    const id = sid(k);
+    return id ? [{ subjectId: id, kind: 'assignment' as const, pct, t: new Date(at(day, 15)).getTime() }] : [];
+  });
+}
+
+/** Every graded quiz, published exam and graded assignment of this student, as a percentage. */
+function gradedScores(ctx: Ctx): GradedScore[] {
+  const out: GradedScore[] = [];
+  for (const a of db().quizAttempts) {
+    if (a.userId !== ctx.user.id || !a.submittedAt) continue;
+    const q = ctx.content.quizzes.find((x) => x.id === a.quizId);
+    if (!q) continue;
+    const r = quizResult(a);
+    out.push({ subjectId: q.subjectId, kind: 'quiz', pct: (r.score / r.total) * 100, t: new Date(a.submittedAt).getTime() });
+  }
+  for (const e of db().examAttempts) {
+    if (e.userId !== ctx.user.id || !e.submittedAt) continue;
+    const exam = examsFor(ctx.user.schoolId, ctx.user.grade).find((x) => x.id === e.examId);
+    if (!exam || !exam.resultPublished) continue;
+    const correct = exam.questions.filter((q) => e.answers[q.id] === q.answerOptionId).length;
+    out.push({ subjectId: exam.subjectId, kind: 'exam', pct: (correct / exam.questions.length) * 100, t: new Date(e.submittedAt).getTime() });
+  }
+  for (const a of assignmentsFor(ctx.user.schoolId, ctx.user.grade)) {
+    const v = assignmentView(ctx, a);
+    if (v.status !== 'graded' || v.marks === null || !v.submittedAt) continue;
+    out.push({ subjectId: a.subjectId, kind: 'assignment', pct: (v.marks / a.maxMarks) * 100, t: new Date(v.submittedAt).getTime() });
+  }
+  return [...out, ...seededScoreHistory(ctx)];
+}
+
+/** What the student did, newest first, built from their own records. */
+function activityFor(ctx: Ctx): T.Progress['activity'] {
+  const items: T.Progress['activity'] = [];
+  for (const c of ctx.st.completedLessons) {
+    const l = ctx.content.lessons.find((x) => x.id === c.lessonId);
+    if (l) items.push({ id: `act-lesson-${c.lessonId}-${c.at}`, kind: 'lesson', title: `${l.chapterTitle} Completed`, at: c.at });
+  }
+  for (const a of db().quizAttempts) {
+    if (a.userId !== ctx.user.id || !a.submittedAt) continue;
+    const r = quizResult(a);
+    items.push({ id: `act-quiz-${a.attemptId}`, kind: 'quiz', title: `Quiz – ${a.name} Completed (${r.score}/${r.total})`, at: a.submittedAt });
+  }
+  for (const s of db().submissions) {
+    if (s.userId !== ctx.user.id) continue;
+    const a = assignmentsFor(ctx.user.schoolId, ctx.user.grade).find((x) => x.id === s.assignmentId);
+    if (a) items.push({ id: `act-asg-${s.id}`, kind: 'assignment', title: `Assignment – ${a.title} Submitted`, at: s.submittedAt });
+  }
+  for (const e of db().examAttempts) {
+    if (e.userId !== ctx.user.id || !e.submittedAt) continue;
+    const exam = examsFor(ctx.user.schoolId, ctx.user.grade).find((x) => x.id === e.examId);
+    if (exam) items.push({ id: `act-exam-${e.attemptId}`, kind: 'exam', title: `Exam – ${exam.title} Submitted`, at: e.submittedAt });
+  }
+  for (const l of liveView(ctx)) {
+    if (l.attended) items.push({ id: `act-live-${l.id}`, kind: 'live', title: `Live Class – ${l.subjectName} Attended`, at: l.endsAt });
+  }
+  return items.sort((x, y) => y.at.localeCompare(x.at)).slice(0, 20);
+}
+
 function quizStatus(ctx: Ctx, q: ContentSet['quizzes'][number]): T.QuizSummary['status'] {
   const ch = q.chapterId ? ctx.content.chapters.find((c) => c.id === q.chapterId) : null;
   if (ch && chapterLocked(ctx.user, ch)) return 'locked';
@@ -391,39 +462,78 @@ export const handlers = [
     const asg = assignmentsFor(ctx.user.schoolId, ctx.user.grade).map((a) => assignmentView(ctx, a));
     const quizzesDone = new Set(db().quizAttempts.filter((a) => a.userId === ctx.user.id && a.submittedAt).map((a) => a.quizId)).size;
     const live = liveView(ctx);
+    const scores = gradedScores(ctx);
     const subjects = ctx.content.subjects.map((s): T.SubjectProgress => {
       const chs = chapters.filter((c) => c.subjectId === s.id);
       const sa = asg.filter((a) => a.subjectId === s.id);
       const sl = live.filter((l) => l.subjectId === s.id);
+      const quiz = scores.filter((x) => x.subjectId === s.id && x.kind === 'quiz');
       return {
         subjectId: s.id, name: s.name, theme: s.theme, percent: subjectPercent(ctx, s.id),
-        chaptersDone: chs.filter((c) => c.status === 'completed').length, chaptersTotal: chs.length, avgQuizScore: 8.5, avgQuizOutOf: 10,
+        chaptersDone: chs.filter((c) => c.status === 'completed').length, chaptersTotal: chs.length,
+        avgQuizScore: quiz.length ? Math.round(quiz.reduce((n, x) => n + x.pct, 0) / quiz.length) / 10 : null, avgQuizOutOf: 10,
         assignmentsDone: sa.filter((a) => a.status !== 'todo').length, assignmentsTotal: sa.length,
         liveAttended: sl.filter((l) => l.attended).length, liveTotal: sl.length,
       };
     });
+    const overallPercent = ctx.user.id === 'S1001' ? 65 : Math.round(subjects.reduce((n, s) => n + s.percent, 0) / Math.max(1, subjects.length));
+    const activity = activityFor(ctx);
+    const today = new Date().toDateString();
+    const doneToday = (k: T.ProgressActivityKind) => activity.some((x) => x.kind === k && new Date(x.at).toDateString() === today);
     const days = streakDays(ctx);
+    const ranked = [...subjects].filter((s) => s.chaptersTotal > 0).sort((x, y) => y.percent - x.percent);
+    const best = ranked[0];
+    const weakest = ranked.length > 1 ? ranked[ranked.length - 1] : undefined;
+    const todo = asg.filter((a) => a.status === 'todo').length;
+    const nextLive = live.filter((l) => l.status !== 'completed').sort((x, y) => x.startsAt.localeCompare(y.startsAt))[0];
+    const insights: T.Progress['insights'] = [];
+    if (best && best.percent > 0) insights.push({ tone: 'good', text: `You are doing great in ${best.name}! (${best.percent}%)` });
+    if (weakest && best && weakest.percent < best.percent) insights.push({ tone: 'improve', text: `Try to improve in ${weakest.name}. (${weakest.percent}%)` });
+    if (todo) insights.push({ tone: 'tip', text: `Complete ${todo} more assignment${todo === 1 ? '' : 's'} this week.` });
+    if (nextLive) insights.push({ tone: 'tip', text: `Attend the next live class on ${nextLive.title}.` });
+    if (!insights.length) insights.push({ tone: 'tip', text: 'Learn a little every day to grow your streak!' });
+    const reached = [100, 75, 50, 25].find((m) => overallPercent >= m);
     return json<T.Progress>({
-      overallPercent: ctx.user.id === 'S1001' ? 65 : Math.round(subjects.reduce((n, s) => n + s.percent, 0) / Math.max(1, subjects.length)),
+      overallPercent,
       chapters: { done: chapters.filter((c) => c.status === 'completed').length, total: chapters.length },
       quizzes: { done: quizzesDone, total: ctx.content.quizzes.length },
       assignments: { done: asg.filter((a) => a.status !== 'todo').length, total: asg.length },
       liveClasses: { done: live.filter((l) => l.attended).length, total: live.length },
       subjects,
-      report: { period: 'weekly', subjectScores: subjects.slice(0, 4).map((s) => ({ name: s.name, percent: s.percent })), overallScore: 81, changeVsLastPeriod: 6 },
-      streak: { days, week: streakWeek(days), todayChecklist: [{ label: 'Learned a Lesson', done: true }, { label: 'Completed a Quiz', done: true }, { label: 'Submitted an Assignment', done: true }, { label: 'Attended a Live Class', done: false }] },
-      activity: [
-        { id: 'act-1', kind: 'lesson', title: 'Chapter 2 – Addition Completed', at: at(0, 10, 24) },
-        { id: 'act-2', kind: 'live', title: 'Live Class – Maths Attended', at: at(0, 9, 0) },
-        { id: 'act-3', kind: 'assignment', title: 'Assignment – Addition Submitted', at: at(-1, 17, 30) },
-        { id: 'act-4', kind: 'quiz', title: 'Quiz – Chapter 1 Completed (8/10)', at: at(-1, 16, 10) },
-      ],
-      insights: [
-        { tone: 'good', text: 'You are doing great in EVS! (90%)' },
-        { tone: 'improve', text: 'Try to improve in Science. (72%)' },
-        { tone: 'tip', text: 'Complete 3 more assignments this week.' },
-        { tone: 'tip', text: 'Attend the next live class on Multiplication.' },
-      ],
+      streak: {
+        days, week: streakWeek(days),
+        todayChecklist: [
+          { kind: 'lesson', label: 'Learned a Lesson', done: doneToday('lesson') },
+          { kind: 'quiz', label: 'Completed a Quiz', done: doneToday('quiz') },
+          { kind: 'assignment', label: 'Submitted an Assignment', done: doneToday('assignment') },
+          { kind: 'live', label: 'Attended a Live Class', done: doneToday('live') },
+        ],
+      },
+      activity,
+      insights,
+      milestone: reached ? { percent: reached, reachedAt: at(-1, 17, 0) } : null,
+    });
+  })),
+
+  http.get('/api/progress/report', authed((ctx, { request }) => {
+    const period = new URL(request.url).searchParams.get('period') ?? 'weekly';
+    if (period !== 'weekly' && period !== 'monthly' && period !== 'term') return err(400, 'invalid', 'period must be weekly, monthly or term.');
+    const span = { weekly: 7, monthly: 30, term: 90 }[period] * 86_400_000;
+    const now = Date.now();
+    const scores = gradedScores(ctx);
+    const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((n, x) => n + x, 0) / xs.length) : null);
+    const window = (from: number, to: number) =>
+      ctx.content.subjects.map((s) => ({
+        subjectId: s.id, name: s.name, theme: s.theme,
+        percent: avg(scores.filter((x) => x.subjectId === s.id && x.t > from && x.t <= to).map((x) => x.pct)),
+      }));
+    const current = window(now - span, now);
+    const previous = window(now - 2 * span, now - span);
+    const overall = avg(current.flatMap((s) => (s.percent === null ? [] : [s.percent])));
+    const before = avg(previous.flatMap((s) => (s.percent === null ? [] : [s.percent])));
+    return json<T.ProgressReport>({
+      period, subjectScores: current, overallScore: overall,
+      changeVsLastPeriod: overall !== null && before !== null ? overall - before : null,
     });
   })),
 

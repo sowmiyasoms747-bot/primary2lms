@@ -12,6 +12,7 @@ export const qk = {
   journey: (chapterId: string) => ['journey', chapterId] as const,
   lesson: (lessonId: string) => ['lesson', lessonId] as const,
   progress: ['progress'] as const,
+  progressReport: (period: string) => ['progress', 'report', period] as const,
   quizzes: (subjectId?: string) => ['quizzes', subjectId ?? 'all'] as const,
   quizAttempt: (id: string) => ['quiz-attempt', id] as const,
   myQuizAttempts: ['quiz-attempts', 'mine'] as const,
@@ -66,6 +67,8 @@ export const useJourney = (chapterId: string | undefined) =>
 export const useLesson = (lessonId: string) =>
   useQuery<T.Lesson, ApiError>({ queryKey: qk.lesson(lessonId), queryFn: () => api.lesson(lessonId), enabled: !!lessonId });
 export const useProgress = () => useQuery<T.Progress, ApiError>({ queryKey: qk.progress, queryFn: api.progress });
+export const useProgressReport = (period: T.ReportPeriod) =>
+  useQuery<T.ProgressReport, ApiError>({ queryKey: qk.progressReport(period), queryFn: () => api.progressReport(period), placeholderData: (prev) => prev });
 export const useQuizzes = (subjectId?: string) =>
   useQuery<T.QuizSummary[], ApiError>({ queryKey: qk.quizzes(subjectId), queryFn: () => api.quizzes(subjectId) });
 export const useQuizAttempt = (id: string | undefined) =>
@@ -173,6 +176,7 @@ export function useSubmitQuiz() {
       void qc.invalidateQueries({ queryKey: ['quizzes'] });
       void qc.invalidateQueries({ queryKey: qk.gamification });
       void qc.invalidateQueries({ queryKey: qk.summary });
+      void qc.invalidateQueries({ queryKey: qk.progress });
     },
   });
 }
@@ -195,6 +199,7 @@ export function useSubmitExam() {
     onSuccess: (r) => {
       void qc.invalidateQueries({ queryKey: qk.exams });
       void qc.invalidateQueries({ queryKey: qk.examAttempt(r.attemptId) });
+      void qc.invalidateQueries({ queryKey: qk.progress });
     },
   });
 }
@@ -210,6 +215,7 @@ export function useSubmitAssignment() {
       );
       void qc.invalidateQueries({ queryKey: ['assignments'] });
       void qc.invalidateQueries({ queryKey: qk.assignment(s.assignmentId) });
+      void qc.invalidateQueries({ queryKey: qk.progress });
       void qc.invalidateQueries({ queryKey: qk.summary });
       void qc.invalidateQueries({ queryKey: qk.portfolio });
     },

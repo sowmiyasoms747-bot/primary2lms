@@ -36,6 +36,7 @@ export const api = {
   /* Progress */
   progressEvent: (body: T.ProgressEvent) => request(S.ProgressEventResultSchema, 'POST', '/api/progress/events', { body }),
   progress: () => request(S.ProgressSchema, 'GET', '/api/progress/me'),
+  progressReport: (period: T.ReportPeriod) => request(S.ProgressReportSchema, 'GET', `/api/progress/report?period=${period}`),
 
   /* Quizzes */
   quizzes: (subjectId?: string) =>
