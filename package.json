@@ -11,7 +11,7 @@
     "dev": "npm run dev -w @als/web",
     "build": "npm run build -w @als/web",
     "preview": "npm run preview -w @als/web",
-    "typecheck": "tsc -b",
+    "typecheck": "tsc -p apps/web/tsconfig.json && tsc -p tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",

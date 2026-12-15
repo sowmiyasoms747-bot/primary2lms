@@ -1,7 +1,6 @@
 // Measures the largest CSS-pixel box each asset is displayed in, across every screen and viewport
 // of the ORIGINAL demo, plus a few interaction states that swap images. Writes docs/asset-display-sizes.json.
 import http from 'node:http';
-import path from 'node:path';
 import fs from 'node:fs';
 import handler from 'serve-handler';
 import { chromium } from '@playwright/test';
