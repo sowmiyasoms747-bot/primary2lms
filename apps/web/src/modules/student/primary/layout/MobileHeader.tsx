@@ -21,7 +21,7 @@ export function MobileHeader({ onOpenMenu, soundOn, onToggleSound, name, avatarU
         <span className="hamburger-bar"></span> <span className="hamburger-bar"></span> <span className="hamburger-bar"></span>
       </button>
       <Link to={P.home} className="mobile-brand-wrap" aria-label="ALS home">
-        <img src={img('icons/logo.webp')} alt="" className="mobile-brand-logo" /> <span className="mobile-brand-title">ALS Learning</span>
+        <img src={img('icons/als-badge.webp')} alt="" className="mobile-brand-logo" /> <span className="mobile-brand-title">ALS Learning</span>
       </Link>
       <div className="mobile-header-actions">
         <BellButton unread={unread} className="mobile-sound-btn" />{' '}

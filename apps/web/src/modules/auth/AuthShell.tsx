@@ -7,7 +7,7 @@ export function AuthShell({ title, lead, children }: { title: string; lead?: Rea
     <main className="als-auth" id="main-content">
       <div className="als-auth-card">
         <div className="als-auth-brand">
-          <img src="/icons/als-logo.svg" alt="" />
+          <img src="/icons/als-logo-96.png" alt="" />
           <span>ALS · Athena Learning</span>
         </div>
         <h1>{title}</h1>

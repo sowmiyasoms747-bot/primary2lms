@@ -1151,3 +1151,7 @@ html.theme-primary.als-reduced-motion *::after {
 
 /* Mascot: one hedgehog image replaces the demo's fox poses. Never stretch it where a box was sized for a fox pose. */
 .theme-primary img[src*="hedgehog-mascot"] { object-fit: contain; }
+
+/* Brand: the round ALS badge replaces the demo's book logo; keep it circular in boxes sized for the old icon. */
+.theme-primary .brand-logo,
+.theme-primary .mobile-brand-logo { object-fit: contain; }

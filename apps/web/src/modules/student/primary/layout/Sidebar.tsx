@@ -55,7 +55,7 @@ export function Sidebar({ open, onClose, name, avatarUrl, unread }: Props) {
       </button>
       {/* Logo */}
       <Link to={P.home} className="brand-header" aria-label="ALS home" onClick={onClose}>
-        <img src={img('icons/logo.webp')} alt="" className="brand-logo" />
+        <img src={img('icons/als-badge.webp')} alt="" className="brand-logo" />
         <div className="brand-titles">
           <span className="brand-top">ALS</span> <span className="brand-sub">Athena Learning</span>
         </div>
