@@ -17,6 +17,9 @@ export function LessonHeader({ lesson, step }: { lesson: Lesson; step: LessonSte
   const saved = bookmark.isPending ? !!bookmark.variables?.bookmarked : lesson.bookmarked;
   return (
     <div className="lesson-breadcrumbs-header">
+      <h1 className="als-visually-hidden">
+        {lesson.chapterTitle}: {STEP_LABEL[step]}
+      </h1>
       <nav className="lesson-breadcrumb-pill" aria-label="Breadcrumb">
         <span className="breadcrumb-star" aria-hidden="true">⭐</span>{' '}
         <Link className="breadcrumb-step-link" to={P.subject(lesson.subjectId)}>My Learning</Link>{' '}

@@ -1112,3 +1112,39 @@ html.theme-primary.als-reduced-motion *::after {
   .theme-primary .als-profile-fox { display: none; }
   .theme-primary .als-notif-fox { width: 56px; }
 }
+
+/* ==========================================================================
+   Phone reflow (≤600px). The approved demo's own 390px screenshots clip these
+   layouts on the right (it relied on zoom-to-fit, which we removed). Fixed here
+   so every control stays reachable on a phone; desktop and tablet are untouched.
+   ========================================================================== */
+@media (max-width: 600px) {
+  .theme-primary .summary-split-layout,
+  .theme-primary .ai-help-body-split,
+  .theme-primary .ai-plan-layout,
+  .theme-primary .ai-insights-body-grid,
+  .theme-primary .live-details-layout,
+  .theme-primary .theory-main-content-layout,
+  .theme-primary .notepad-content-layout,
+  .theme-primary .ai-practice-body-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .theme-primary .notepad-robot-col,
+  .theme-primary .ai-robot-praise-col { max-width: 160px; margin: 0 auto; }
+  .theme-primary .summary-stats-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .theme-primary .ai-help-mascot-col,
+  .theme-primary .ai-plan-mascot-col { max-width: 140px; margin: 0 auto; }
+  .theme-primary .theory-fox-teacher-wrap,
+  .theme-primary .video-teacher-fox { display: none; }
+
+  .theme-primary .live-schedule-card { flex-wrap: wrap; padding: 14px 16px; gap: 10px 12px; }
+  .theme-primary .live-schedule-info { flex: 1 1 160px; min-width: 0; }
+  .theme-primary .live-history-item { flex-wrap: wrap; padding: 12px 14px; gap: 10px 12px; }
+  .theme-primary .history-item-info { flex: 1 1 150px; min-width: 0; }
+  /* The corner fox covered buttons; on a phone it sits below the card instead (demo rule is !important). */
+  .theme-primary #view-live-classes .quiz-fox-reading-corner,
+  .theme-primary #view-ai-buddy .quiz-fox-reading-corner { position: static !important; display: block; margin: 14px auto 0; width: 80px !important; }
+
+  .theme-primary .results-table-card { overflow-x: auto; }
+
+  .theme-primary .lesson-breadcrumbs-header { flex-wrap: wrap; gap: 8px; }
+  .theme-primary .lesson-footer-nav { flex-wrap: wrap; gap: 10px; }
+}
