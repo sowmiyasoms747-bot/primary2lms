@@ -15,6 +15,7 @@ import { P } from '../paths';
 import '../theme/fonts';
 import '../theme/primary.css';
 import '../theme/extras.css';
+import '../theme/streak.css';
 
 /** Puts the Primary theme class on <html> and <body> only while this portal is mounted. */
 function useThemeClass() {
@@ -76,14 +77,14 @@ export function PrimaryLayout() {
       />
       <div className={`lms-screen-container dashboard-viewport${isHome ? '' : ' subview-active'}`}>
         <div className={`mobile-sidebar-backdrop${drawer ? ' active' : ''}`} id="mobileSidebarBackdrop" onClick={() => setDrawer(false)} />
-        <Sidebar open={drawer} onClose={() => setDrawer(false)} name={me.user.displayName} avatarUrl={me.user.avatarUrl} unread={unread} />
+        <Sidebar open={drawer} onClose={() => setDrawer(false)} name={me.user.displayName} avatarUrl={me.user.avatarUrl} />
         <main className="main-dashboard-panel" id="main-content" tabIndex={-1}>
           <SvgDefs />
           <Suspense fallback={<Skeleton rows={4} />}>
             <Outlet />
           </Suspense>
         </main>
-        {isHome && <RightStatsPanel me={me} summary={summary.data} />}
+        {isHome && <RightStatsPanel me={me} summary={summary.data} unread={unread} />}
       </div>
       <AppModal />
       <Toaster />

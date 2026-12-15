@@ -313,12 +313,6 @@ body.theme-primary {
   letter-spacing: -0.5px;
 }
 
-.theme-primary .wave-hand {
-  display: inline-block;
-  animation: waveHand 2.2s infinite;
-  transform-origin: 70% 70%;
-}
-
 .theme-primary .welcome-subheading {
   font-size: 1.05rem;
   font-weight: 700;
@@ -1190,10 +1184,6 @@ body.theme-primary {
   min-height: 195px;
 }
 
-.theme-primary .widget-streak {
-  min-height: 155px;
-}
-
 .theme-primary .widget-achievements {
   min-height: 165px;
 }
@@ -1423,94 +1413,6 @@ body.theme-primary {
   flex-shrink: 0;
 }
 
-/* 2. Streak Card */
-.theme-primary .streak-details-body {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 4px 0;
-}
-
-.theme-primary .streak-flame-badge-wrap {
-  width: 95px;
-  height: 100px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.theme-primary .streak-flame-3d-img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgba(249, 115, 22, 0.25));
-  animation: flameGentlyFloat 3s infinite alternate ease-in-out;
-}
-
-@keyframes flameGentlyFloat {
-  0% {
-    transform: translateY(0);
-  }
-
-  100% {
-    transform: translateY(-3px);
-  }
-}
-
-.theme-primary .streak-days-pill-box {
-  flex: 1;
-  background: #ffffff;
-  border: 1.5px solid #edf2f7;
-  border-radius: 20px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.04),
-    inset 0 1px 2px rgba(255, 255, 255, 0.85);
-}
-
-.theme-primary .streak-day-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.theme-primary .day-bubble {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.theme-primary .day-bubble.checked {
-  background: linear-gradient(135deg, #4ade80, #16a34a);
-  box-shadow: 0 4px 8px rgba(22, 163, 74, 0.35), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.75);
-}
-
-.theme-primary .day-bubble.checked svg {
-  width: 17px;
-  height: 17px;
-}
-
-.theme-primary .day-bubble.pending {
-  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
-}
-
-.theme-primary .day-label-txt {
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #1e144a;
-}
-
 /* 3. Achievements Card */
 .theme-primary .view-all-achievements-btn {
   font-family: var(--font-display);
@@ -1665,26 +1567,6 @@ body.theme-primary {
 
   50% {
     transform: translateY(-8px);
-  }
-}
-
-@keyframes waveHand {
-
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-
-  25% {
-    transform: rotate(20deg);
-  }
-
-  50% {
-    transform: rotate(-10deg);
-  }
-
-  75% {
-    transform: rotate(15deg);
   }
 }
 
@@ -13602,64 +13484,6 @@ body.theme-primary {
     align-items: center !important;
   }
 
-  /* Streak vertical stack on Mobile */
-  .theme-primary .streak-details-body {
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 12px !important;
-    width: 100% !important;
-  }
-
-  .theme-primary .streak-flame-badge-wrap {
-    width: 100% !important;
-    height: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-  }
-
-  .theme-primary .streak-flame-3d-img {
-    width: 58px !important;
-    height: 58px !important;
-    object-fit: contain !important;
-  }
-
-  .theme-primary .streak-flame-label {
-    font-family: var(--font-display) !important;
-    font-size: 1.05rem !important;
-    font-weight: 900 !important;
-    color: #ea580c !important;
-  }
-
-  .theme-primary .streak-days-pill-box {
-    width: 100% !important;
-    box-sizing: border-box !important;
-    padding: 10px 6px !important;
-    gap: 3px !important;
-    justify-content: space-between !important;
-  }
-
-  .theme-primary .streak-day-item {
-    flex: 1 !important;
-    align-items: center !important;
-  }
-
-  .theme-primary .day-bubble {
-    width: 26px !important;
-    height: 26px !important;
-  }
-
-  .theme-primary .day-bubble svg {
-    width: 13px !important;
-    height: 13px !important;
-  }
-
-  .theme-primary .day-label-txt {
-    font-size: 0.70rem !important;
-  }
-
   /* Achievements Badges Card on Mobile */
   .theme-primary .badges-capsules-grid {
     display: grid !important;
@@ -14228,58 +14052,6 @@ body.theme-primary {
   grid-column: 1 / -1;
   grid-row: 2;
   height: 11px;
-}
-
-/* Streak: flame + label on top, 7-day tracker full width below */
-.theme-primary .widget-streak {
-  min-height: 0;
-  container-type: inline-size;
-}
-
-.theme-primary .streak-details-body {
-  flex-direction: column !important;
-  align-items: stretch !important;
-  gap: 10px !important;
-  padding: 0;
-}
-
-.theme-primary .streak-flame-badge-wrap {
-  width: auto !important;
-  height: auto !important;
-  flex-direction: row !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 10px !important;
-}
-
-.theme-primary .streak-flame-3d-img {
-  width: 48px !important;
-  height: 48px !important;
-}
-
-.theme-primary .streak-flame-label {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 900;
-  color: #ea580c;
-  white-space: nowrap;
-}
-
-.theme-primary .streak-days-pill-box {
-  width: 100%;
-  min-width: 0;
-  padding: 10px 8px !important;
-  gap: 2px;
-}
-
-.theme-primary .streak-day-item {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.theme-primary .day-bubble {
-  width: clamp(24px, 8cqi, 32px);
-  height: clamp(24px, 8cqi, 32px);
 }
 
 /* ==========================================================================
@@ -16018,22 +15790,6 @@ body.theme-primary {
     right: 8px;
   }
 }
-
-/* My Streak: 3D "5 Days" flame badge */
-.theme-primary .streak-badge-img {
-  height: clamp(96px, 9vw, 124px);
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(249, 115, 22, 0.35));
-  animation: flameGentlyFloat 3s infinite alternate ease-in-out;
-}
-
-@media (max-width: 768px) {
-  .theme-primary .streak-badge-img {
-    height: 110px;
-  }
-}
-
 
 /* ==========================================================================
    ACHIEVEMENTS (rebuilt): 9 screens matching the approved reference

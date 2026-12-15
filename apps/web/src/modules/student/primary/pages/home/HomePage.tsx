@@ -241,8 +241,7 @@ export default function HomePage() {
         <div className="banner-right-content">
           <div className="welcome-text-group">
             <h1 className="welcome-heading">
-              {`Hi, ${s.greetingName}! `}
-              <span className="wave-hand" aria-hidden="true">👋</span>
+              {`Hi, ${s.greetingName}!`}
             </h1>
             <p className="welcome-subheading">Ready for a new learning adventure?</p>
           </div>

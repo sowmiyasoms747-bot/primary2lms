@@ -3,6 +3,7 @@ import type { Me, Summary } from '@als/api-client';
 import { img } from '../assets';
 import { Avatar } from '../components/Avatar';
 import { StreakFlame } from '../components/StreakFlame';
+import { StreakWeek } from '../components/StreakWeek';
 import { BellButton } from './BellButton';
 import { badgeArt, badgeCardArt, subjectArt, subjectClass } from '../theme/art';
 import { formatNumber } from '../../common/format';
@@ -11,7 +12,8 @@ import { P } from '../paths';
 const CIRC = 2 * Math.PI * 38;
 
 /** Home-only right column (top bar + My Progress / My Streak / My Achievements), ported from the demo. */
-export function RightStatsPanel({ me, summary }: { me: Me; summary: Summary | undefined }) {
+/** `unread` is the live count from the notifications list, so it drops as soon as one is read. */
+export function RightStatsPanel({ me, summary, unread }: { me: Me; summary: Summary | undefined; unread: number }) {
   const name = me.user.displayName;
   const overall = summary?.overallProgress ?? 0;
   return (
@@ -21,7 +23,7 @@ export function RightStatsPanel({ me, summary }: { me: Me; summary: Summary | un
         <span className="class-picker-btn">
           <span>{me.user.className ?? ''}</span>
         </span>
-        <BellButton unread={summary?.unreadNotifications ?? 0} />
+        <BellButton unread={unread} />
         <Link to={P.profile} className="student-profile-capsule" aria-label={`${name}: profile and settings`}>
           <Avatar url={me.user.avatarUrl} name={name} className="profile-pic" />
           <div className="profile-names">
@@ -97,27 +99,9 @@ export function RightStatsPanel({ me, summary }: { me: Me; summary: Summary | un
             <h3 id="w-streak">My Streak</h3>
           </div>
         </div>
-        <div className="streak-details-body">
-          <div className="streak-flame-badge-wrap">
-            <StreakFlame days={summary?.streakDays ?? 0} />
-          </div>
-          <ul className="streak-days-pill-box" aria-label="This week">
-            {(summary?.streakWeek ?? []).map((d) => (
-              <li className="streak-day-item" key={d.day}>
-                <div className={`day-bubble ${d.done ? 'checked' : 'pending'}`}>
-                  {d.done && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 13l4 4L19 7"></path>
-                    </svg>
-                  )}
-                </div>
-                <span className="day-label-txt">
-                  {d.day}
-                  <span className="als-visually-hidden">{d.done ? ': learned' : ': not yet'}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+        <div className="als-streak-row">
+          <StreakFlame days={summary?.streakDays ?? 0} />
+          <StreakWeek week={summary?.streakWeek ?? []} />
         </div>
       </section>
       {/* 3. My Achievements Card */}

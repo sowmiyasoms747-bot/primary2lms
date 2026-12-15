@@ -5,7 +5,8 @@ const R = '/student/primary';
 
 test('notifications: bell count, open one (marks read), mark all as read', async ({ page }) => {
   await login(page, 'aarav');
-  const bell = page.getByRole('complementary', { name: 'Main menu' }).getByRole('link', { name: /^Notifications/ });
+  // The bell lives in the Home page's top bar.
+  const bell = page.getByRole('complementary', { name: 'My progress summary' }).getByRole('link', { name: /^Notifications/ });
   await expect(bell).toHaveAccessibleName('Notifications, 3 unread');
   await bell.click();
   await expect(page.getByRole('heading', { name: 'Notifications' })).toBeVisible();
@@ -14,14 +15,17 @@ test('notifications: bell count, open one (marks read), mark all as read', async
   // Opening a notification marks it read on the server and goes to its page.
   await page.getByRole('button', { name: /New: .*is due tomorrow/ }).click();
   await expect(page).toHaveURL(/\/assignments\/[^/]+$/);
+  await page.goto(R);
   await expect(bell).toHaveAccessibleName('Notifications, 2 unread');
 
   await page.goto(`${R}/notifications?show=unread`);
   await expect(page.locator('.als-notif-item')).toHaveCount(2);
   await page.getByRole('button', { name: '✓ Mark all as read' }).click();
   await expect(page.getByRole('heading', { name: 'No new messages' })).toBeVisible();
+  await page.goto(R);
   await expect(bell).toHaveAccessibleName('Notifications');
   // Saved on the server: still read after a reload.
+  await page.goto(`${R}/notifications`);
   await page.reload();
   await expect(page.getByText("You're all caught up!")).toBeVisible();
 });

@@ -3,7 +3,6 @@ import { img } from '../assets';
 import { playSound } from '../fx/sound';
 import { showModal } from '../state/modal';
 import { Avatar } from '../components/Avatar';
-import { BellButton } from './BellButton';
 import { P } from '../paths';
 
 interface NavDef {
@@ -37,10 +36,9 @@ interface Props {
   onClose: () => void;
   name: string;
   avatarUrl: string | null;
-  unread: number;
 }
 
-export function Sidebar({ open, onClose, name, avatarUrl, unread }: Props) {
+export function Sidebar({ open, onClose, name, avatarUrl }: Props) {
   const { pathname } = useLocation();
   const isActive = (n: NavDef) =>
     n.to === P.home
@@ -84,13 +82,12 @@ export function Sidebar({ open, onClose, name, avatarUrl, unread }: Props) {
           })}
         </ul>
       </nav>
-      {/* Account: notifications + profile */}
+      {/* Account: profile (the bell is in the top bar) */}
       <div className="als-sidebar-account">
         <Link to={P.profile} onClick={onClose} aria-label={`${name}: profile and settings`}>
           <Avatar url={avatarUrl} name={name} className="als-avatar" />
           <span>{name}</span>
         </Link>
-        <BellButton unread={unread} className="als-icon-btn" />
       </div>
       {/* Hedgehog mascot at the bottom of the sidebar */}
       <div className="sidebar-reading-fox">
