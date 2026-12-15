@@ -15,7 +15,10 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "capture:reference": "node scripts/capture-reference.mjs"
+    "capture:reference": "node scripts/capture-reference.mjs",
+    "size": "npm run build && node scripts/size-check.mjs",
+    "build:live": "npm run build:live -w @als/web",
+    "pwa:check": "node scripts/pwa-check.mjs apps/web/dist-live"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
