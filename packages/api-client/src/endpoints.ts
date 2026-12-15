@@ -99,6 +99,7 @@ export const api = {
   /* Notifications + preferences */
   notifications: () => request(z.array(S.NotificationSchema), 'GET', '/api/notifications'),
   markNotificationRead: (id: string) => request(Ok, 'POST', `/api/notifications/${enc(id)}/read`, { body: {} }),
+  markAllNotificationsRead: () => request(Ok, 'POST', '/api/notifications/read-all', { body: {} }),
   preferences: () => request(S.PreferencesSchema, 'GET', '/api/me/preferences'),
   updatePreferences: (body: T.Preferences) => request(S.PreferencesSchema, 'PUT', '/api/me/preferences', { body }),
 };

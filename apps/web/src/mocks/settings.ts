@@ -12,10 +12,13 @@ export interface MockSettings {
   liveNow: boolean;
   /** Ask Lumi questions per student per day (the real cap is a backend setting). */
   lumiDailyLimit: number;
+  /** Server error (500) for requests whose path starts with this, `failTimes` times. Empty = off. */
+  failPath: string;
+  failTimes: number;
 }
 
 function load(): MockSettings {
-  const defaults: MockSettings = { latency: true, offline: false, gradeDelaySec: 20, liveNow: false, lumiDailyLimit: 20 };
+  const defaults: MockSettings = { latency: true, offline: false, gradeDelaySec: 20, liveNow: false, lumiDailyLimit: 20, failPath: '', failTimes: 0 };
   try {
     return { ...defaults, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<MockSettings>) };
   } catch {

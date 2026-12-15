@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { mockSettings, updateMockSettings } from '@/mocks/settings';
-import { resetDb } from '@/mocks/db';
+import { expireSessions, resetDb } from '@/mocks/db';
 
 /** Mock mode only: simulate offline / latency and reset the fake server's data. */
 export function MockPanel() {
@@ -35,6 +35,9 @@ export function MockPanel() {
             }}
           >
             Reset mock data
+          </button>
+          <button type="button" onClick={() => expireSessions()}>
+            End my session (next call gets 401)
           </button>
         </div>
       )}

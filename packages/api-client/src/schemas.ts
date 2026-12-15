@@ -582,9 +582,10 @@ export const CertificateVerifySchema = z.discriminatedUnion('valid', [
   z.object({ valid: z.literal(false), reason: z.enum(['not_found', 'revoked']) }),
 ]);
 
+/** Everything the student has finished, in every class so far. `grade` is the class it was done in. Read-only. */
 export const PortfolioSchema = z.object({
-  completedLessons: z.array(z.object({ lessonId: id, title: z.string(), subjectName: z.string(), completedAt: isoDate })),
-  submissions: z.array(z.object({ id, assignmentId: id, title: z.string(), subjectName: z.string(), submittedAt: isoDate, status: z.enum(['submitted', 'graded']), marks: z.number().nullable(), maxMarks: z.number() })),
+  completedLessons: z.array(z.object({ lessonId: id, title: z.string(), subjectName: z.string(), completedAt: isoDate, grade: z.number().int().min(1).max(12) })),
+  submissions: z.array(z.object({ id, assignmentId: id, title: z.string(), subjectName: z.string(), submittedAt: isoDate, status: z.enum(['submitted', 'graded']), marks: z.number().nullable(), maxMarks: z.number(), grade: z.number().int().min(1).max(12) })),
   certificates: z.array(CertificateSchema),
 });
 

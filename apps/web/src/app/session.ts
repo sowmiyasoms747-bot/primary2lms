@@ -1,7 +1,8 @@
 import { create } from 'zustand';
-import { api, refreshSession, hasAccessToken, type Me } from '@als/api-client';
+import { api, ApiError, refreshSessionResult, hasAccessToken, type Me } from '@als/api-client';
 
-type Status = 'booting' | 'anonymous' | 'authenticated';
+/** 'unreachable': we could not tell whether there is a session because the server could not be reached. */
+type Status = 'booting' | 'anonymous' | 'authenticated' | 'unreachable';
 
 interface SessionState {
   status: Status;
@@ -19,11 +20,16 @@ export const useSession = create<SessionState>((set, get) => ({
   expired: false,
   async boot() {
     // The access token only lives in memory; after a reload the httpOnly refresh cookie gets a new one.
-    if (!hasAccessToken() && !(await refreshSession())) return set({ status: 'anonymous' });
+    if (!hasAccessToken()) {
+      const r = await refreshSessionResult();
+      if (r === 'offline') return set({ status: 'unreachable' });
+      if (r === 'denied') return set({ status: 'anonymous' });
+    }
     try {
       await get().loadMe();
-    } catch {
-      set({ status: 'anonymous', me: null });
+    } catch (e) {
+      const unreachable = e instanceof ApiError && (e.kind === 'offline' || e.kind === 'server');
+      set({ status: unreachable ? 'unreachable' : 'anonymous', me: null });
     }
   },
   async loadMe() {

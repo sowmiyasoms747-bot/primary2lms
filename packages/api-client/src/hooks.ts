@@ -274,6 +274,20 @@ export function useMarkNotificationRead() {
     },
   });
 }
+export function useMarkAllNotificationsRead() {
+  const qc = useQueryClient();
+  return useMutation<unknown, ApiError, void>({
+    mutationFn: () => api.markAllNotificationsRead(),
+    onMutate: async () => {
+      await qc.cancelQueries({ queryKey: qk.notifications });
+      qc.setQueryData<T.AppNotification[]>(qk.notifications, (list) => list?.map((n) => ({ ...n, read: true })));
+    },
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: qk.notifications });
+      void qc.invalidateQueries({ queryKey: qk.summary });
+    },
+  });
+}
 export function useUpdatePreferences() {
   const qc = useQueryClient();
   return useMutation<T.Preferences, ApiError, T.Preferences>({

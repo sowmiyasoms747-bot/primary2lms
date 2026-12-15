@@ -1044,3 +1044,71 @@ html.theme-primary.als-reduced-motion *::after {
 .theme-primary .bar-tamil { background: linear-gradient(90deg, #facc15, #eab308); }
 .theme-primary .bar-art { background: linear-gradient(90deg, #f472b6, #db2777); }
 .theme-primary a.quiz-subject-card { text-decoration: none; }
+
+/* ---------------------------------------------------------------- Notifications, Profile, Portfolio
+   New screens (no demo screen exists); built from the demo's card, pill, row and button parts. */
+.theme-primary .als-notif-head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.theme-primary .als-notif-fox { width: 72px; height: auto; flex: none; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.15)); }
+.theme-primary .als-notif-sub { margin: 2px 0 0; font: 800 0.95rem var(--font-display); color: #64748b; }
+.theme-primary .als-notif-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.theme-primary .als-notif-tools .report-period-pill-bar { margin-bottom: 0; }
+.theme-primary .als-notif-tools .qz-btn:disabled { opacity: 0.55; cursor: default; }
+.theme-primary .als-notif-list { display: flex; flex-direction: column; gap: 10px; }
+.theme-primary .als-notif-row {
+  width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; color: inherit;
+  background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 12px 16px;
+}
+.theme-primary button.als-notif-row { cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.theme-primary button.als-notif-row:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06); }
+.theme-primary .als-unread .als-notif-row { background: #f5f3ff; border-color: #c4b5fd; }
+.theme-primary .als-notif-icon { width: 42px; height: 42px; flex: none; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+.theme-primary .als-notif-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.theme-primary .als-notif-title { font: 900 0.98rem var(--font-display); color: #1e144a; }
+.theme-primary .als-notif-body { font: 700 0.88rem var(--font-display); color: #475569; }
+.theme-primary .als-notif-meta { font: 700 0.78rem var(--font-display); color: #94a3b8; }
+.theme-primary .als-notif-dot { width: 12px; height: 12px; flex: none; border-radius: 50%; background: #7c3aed; box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15); }
+.theme-primary .als-notif-mark { flex: none; }
+
+.theme-primary .als-profile-head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; position: relative; }
+.theme-primary .als-profile-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 8px 18px rgba(124, 58, 237, 0.25); background: #ede9fe; }
+.theme-primary .als-profile-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
+.theme-primary .als-profile-meta span { background: #f1f5f9; border-radius: 999px; padding: 4px 12px; font: 800 0.82rem var(--font-display); color: #475569; }
+.theme-primary .als-profile-fox { margin-left: auto; width: 90px; height: auto; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.15)); }
+.theme-primary .als-profile-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.theme-primary .als-profile-section { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 16px 18px; }
+.theme-primary .als-settings-list { display: flex; flex-direction: column; gap: 10px; }
+.theme-primary .als-setting-row { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 10px 14px; flex-wrap: wrap; }
+.theme-primary .als-setting-icon { font-size: 1.3rem; width: 28px; text-align: center; }
+.theme-primary .als-setting-text { flex: 1; min-width: 160px; display: flex; flex-direction: column; }
+.theme-primary .als-setting-label { font: 900 0.95rem var(--font-display); color: #1e144a; }
+.theme-primary .als-setting-hint { font: 700 0.8rem var(--font-display); color: #64748b; }
+.theme-primary .als-switch {
+  position: relative; width: 56px; height: 32px; flex: none; border: none; border-radius: 999px; background: #cbd5e1; cursor: pointer; transition: background 0.2s ease;
+}
+.theme-primary .als-switch.on { background: linear-gradient(180deg, #22c55e, #16a34a); }
+.theme-primary .als-switch-knob { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: transform 0.2s ease; }
+.theme-primary .als-switch.on .als-switch-knob { transform: translateX(24px); }
+.theme-primary .als-switch:focus-visible, .theme-primary .als-account-link:focus-visible, .theme-primary .als-notif-row:focus-visible { outline: 3px solid #7c3aed; outline-offset: 2px; }
+.theme-primary .als-size-pills { margin-bottom: 0; }
+.theme-primary .als-account-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.theme-primary .als-account-link {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; text-decoration: none; text-align: left; cursor: pointer;
+  background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; font: 900 0.95rem var(--font-display); color: #1e144a;
+}
+.theme-primary .als-account-link:hover { border-color: #c4b5fd; }
+.theme-primary .als-logout-btn { width: 100%; padding: 10px 20px; }
+
+.theme-primary .als-portfolio-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.theme-primary .als-portfolio-group { margin-bottom: 16px; }
+.theme-primary .als-portfolio-group .chart-header-title { margin: 4px 0 10px; }
+.theme-primary .als-pf-mark { font: 900 0.9rem var(--font-display); color: #15803d; background: #dcfce7; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.theme-primary .als-pf-mark.pending { color: #a16207; background: #fef9c3; }
+.theme-primary a.als-plain-link { text-decoration: none; }
+.theme-primary a.als-plain-link:hover { text-decoration: underline; }
+.theme-primary .timeline-info .als-notif-body { display: block; }
+
+@media (max-width: 768px) {
+  .theme-primary .als-profile-grid, .theme-primary .als-portfolio-stats { grid-template-columns: 1fr; }
+  .theme-primary .als-profile-fox { display: none; }
+  .theme-primary .als-notif-fox { width: 56px; }
+}

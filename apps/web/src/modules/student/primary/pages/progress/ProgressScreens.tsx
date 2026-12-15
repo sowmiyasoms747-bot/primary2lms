@@ -110,7 +110,8 @@ export function ProgressHub() {
         </div>
         <div className="av-dash-links">
           <Link className="qz-btn qz-btn-white" to={progPath.activity}>📋 My Learning Activity</Link>{' '}
-          <Link className="qz-btn qz-btn-white" to={progPath.insights}>💡 Learning Insights</Link>
+          <Link className="qz-btn qz-btn-white" to={progPath.insights}>💡 Learning Insights</Link>{' '}
+          <Link className="qz-btn qz-btn-white" to={P.portfolio}>🗂️ My Portfolio</Link>
         </div>
       </div>
     </div>

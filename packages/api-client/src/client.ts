@@ -52,7 +52,7 @@ const config: Config = { baseUrl: '' };
 /** Access token lives in memory only. It is never written to storage and never logged. */
 let accessToken: string | null = null;
 const listeners = new Set<(e: ApiEvent) => void>();
-let refreshing: Promise<boolean> | null = null;
+let refreshing: Promise<'ok' | 'denied' | 'offline'> | null = null;
 
 export function configureApi(c: Partial<Config>): void {
   Object.assign(config, c);
@@ -108,17 +108,22 @@ async function rawFetch(method: string, path: string, opts: RequestOptions): Pro
 }
 
 /** Single-flight refresh: concurrent 401s share one refresh call. */
-export function refreshSession(): Promise<boolean> {
+export async function refreshSession(): Promise<boolean> {
+  return (await refreshSessionResult()) === 'ok';
+}
+
+/** Like refreshSession, but tells "no session" apart from "could not reach the server" (start-up while offline). */
+export function refreshSessionResult(): Promise<'ok' | 'denied' | 'offline'> {
   refreshing ??= (async () => {
     try {
       const res = await rawFetch('POST', '/api/auth/refresh', { auth: false });
-      if (!res.ok) return false;
+      if (!res.ok) return res.status >= 500 ? 'offline' : 'denied';
       const parsed = z.object({ token: z.string().min(1) }).safeParse(await res.json());
-      if (!parsed.success) return false;
+      if (!parsed.success) return 'denied';
       accessToken = parsed.data.token;
-      return true;
+      return 'ok';
     } catch {
-      return false;
+      return 'offline';
     } finally {
       queueMicrotask(() => (refreshing = null));
     }

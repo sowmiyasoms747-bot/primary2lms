@@ -247,6 +247,17 @@ export function save(): void {
   }
 }
 
+/** Ends every session on the fake server (tokens and the refresh "cookie"), so the next call gets a 401. */
+export function expireSessions(): void {
+  db().tokens = {};
+  save();
+  try {
+    sessionStorage.removeItem('als-mock-refresh-session'); // REFRESH_KEY in handlers.ts
+  } catch {
+    /* blocked storage */
+  }
+}
+
 export function resetDb(): void {
   state = fresh();
   save();

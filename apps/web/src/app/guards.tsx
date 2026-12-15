@@ -2,12 +2,13 @@ import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { bandForGrade, studentHomePath, type Band } from '@als/shared-types';
 import { useSession } from './session';
-import { SubscriptionExpiredPage, NoAccessPage } from '@/modules/auth/BlockedPages';
+import { SubscriptionExpiredPage, NoAccessPage, UnreachablePage } from '@/modules/auth/BlockedPages';
 
 /** Requires a signed-in user. Also enforces the first-login password change and the expired-subscription screen. */
 export function RequireSession({ children }: { children: ReactNode }) {
   const { status, me, expired } = useSession();
   const loc = useLocation();
+  if (status === 'unreachable') return <UnreachablePage />;
   if (status !== 'authenticated' || !me) {
     const next = encodeURIComponent(loc.pathname + loc.search);
     return <Navigate to={`/login?next=${next}${expired ? '&expired=1' : ''}`} replace />;

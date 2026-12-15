@@ -8,7 +8,7 @@ import {
   type StudentState,
 } from './db';
 import { USERS, displayName, at, toIso, VIDEO_URL, type MockUser, type School, type ContentSet, type QuizQuestion, type QuizAttemptRecord, type ExamAttemptRecord } from './seed';
-import { mockSettings } from './settings';
+import { mockSettings, updateMockSettings } from './settings';
 
 /* ------------------------------------------------------------------ helpers */
 const json = <B extends object>(body: B, status = 200) => HttpResponse.json(body as never, { status });
@@ -24,9 +24,13 @@ interface Ctx {
   st: StudentState;
 }
 
-async function gate(): Promise<Response | null> {
+async function gate(request: Request): Promise<Response | null> {
   if (mockSettings.offline) return HttpResponse.error();
   if (mockSettings.latency) await delay(300 + Math.floor(Math.random() * 500));
+  if (mockSettings.failPath && mockSettings.failTimes > 0 && new URL(request.url).pathname.startsWith(mockSettings.failPath)) {
+    updateMockSettings({ failTimes: mockSettings.failTimes - 1 });
+    return err(500, 'server_error', 'Simulated server error.');
+  }
   return null;
 }
 
@@ -46,7 +50,7 @@ type Handler = (ctx: Ctx, info: Parameters<HttpResponseResolver>[0]) => Response
 
 function authed(fn: Handler, opts: { allowExpired?: boolean } = {}): HttpResponseResolver {
   return async (info) => {
-    const blocked = await gate();
+    const blocked = await gate(info.request);
     if (blocked) return blocked;
     const ctx = authenticate(info.request, opts.allowExpired);
     if (ctx instanceof Response) return ctx;
@@ -58,7 +62,7 @@ function authed(fn: Handler, opts: { allowExpired?: boolean } = {}): HttpRespons
 
 function publicRoute(fn: (info: Parameters<HttpResponseResolver>[0]) => Response | Promise<Response>): HttpResponseResolver {
   return async (info) => {
-    const blocked = await gate();
+    const blocked = await gate(info.request);
     if (blocked) return blocked;
     const res = await fn(info);
     save();
@@ -171,6 +175,25 @@ function streakWeek(days: number) {
   const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const todayIdx = (new Date().getDay() + 6) % 7; // Monday = 0
   return names.map((day, i) => ({ day, done: i <= todayIdx && i > todayIdx - days }));
+}
+
+/* ---------- portfolio helpers ---------- */
+/** Work from the classes before this one (read-only history). The demo's promoted student (Meera, Class 6) has Class 5 work. */
+function earlierClassHistory(ctx: Ctx): Pick<T.Portfolio, 'completedLessons' | 'submissions'> {
+  if (ctx.user.id !== 'S1006') return { completedLessons: [], submissions: [] };
+  const c5 = contentFor(ctx.user.schoolId, 5);
+  if (!c5) return { completedLessons: [], submissions: [] };
+  const byChapter = new Map<string, (typeof c5.lessons)[number]>();
+  for (const l of c5.lessons) if (!byChapter.has(l.chapterId)) byChapter.set(l.chapterId, l);
+  const firsts = [...byChapter.values()].slice(0, 8);
+  const asg = assignmentsFor(ctx.user.schoolId, 5).slice(0, 3);
+  return {
+    completedLessons: firsts.map((l, i) => ({ lessonId: l.id, title: l.chapterTitle, subjectName: l.subjectName, completedAt: at(-220 + i * 12, 16), grade: 5 })),
+    submissions: asg.map((a, i) => ({
+      id: `hist-${a.id}`, assignmentId: a.id, title: a.title, subjectName: a.subjectName, submittedAt: at(-200 + i * 20, 17),
+      status: 'graded' as const, marks: Math.max(1, a.maxMarks - i), maxMarks: a.maxMarks, grade: 5,
+    })),
+  };
 }
 
 /* ---------- progress helpers ---------- */
@@ -916,13 +939,17 @@ export const handlers = [
   http.get('/api/portfolio/me', authed((ctx) => {
     const lessons = ctx.st.completedLessons.map((c) => ({ c, l: ctx.content.lessons.find((l) => l.id === c.lessonId) })).filter((x) => x.l);
     const asg = assignmentsFor(ctx.user.schoolId, ctx.user.grade);
+    const past = earlierClassHistory(ctx);
     return json<T.Portfolio>({
-      completedLessons: lessons.map(({ c, l }) => ({ lessonId: l!.id, title: l!.chapterTitle, subjectName: l!.subjectName, completedAt: c.at })),
+      completedLessons: [
+        ...lessons.map(({ c, l }) => ({ lessonId: l!.id, title: l!.chapterTitle, subjectName: l!.subjectName, completedAt: c.at, grade: ctx.user.grade })),
+        ...past.completedLessons,
+      ],
       submissions: db().submissions.filter((s) => s.userId === ctx.user.id).map((s) => {
         const v = submissionView(ctx, s.id) as T.Submission;
         const a = asg.find((x) => x.id === s.assignmentId);
-        return { id: s.id, assignmentId: s.assignmentId, title: a?.title ?? 'Assignment', subjectName: a?.subjectName ?? '', submittedAt: s.submittedAt, status: v.status, marks: v.marks, maxMarks: v.maxMarks };
-      }),
+        return { id: s.id, assignmentId: s.assignmentId, title: a?.title ?? 'Assignment', subjectName: a?.subjectName ?? '', submittedAt: s.submittedAt, status: v.status, marks: v.marks, maxMarks: v.maxMarks, grade: ctx.user.grade };
+      }).concat(past.submissions),
       certificates: certificatesFor(ctx.user),
     });
   })),
@@ -933,6 +960,10 @@ export const handlers = [
     const id = param(info, 'id');
     if (!notificationsFor(ctx).some((n) => n.id === id)) return err(404, 'not_found', 'Notification not found.');
     if (!ctx.st.readNotifications.includes(id)) ctx.st.readNotifications.push(id);
+    return json({ ok: true });
+  })),
+  http.post('/api/notifications/read-all', authed((ctx) => {
+    for (const n of notificationsFor(ctx)) if (!ctx.st.readNotifications.includes(n.id)) ctx.st.readNotifications.push(n.id);
     return json({ ok: true });
   })),
   http.get('/api/me/preferences', authed((ctx) => json(ctx.st.prefs), { allowExpired: true })),

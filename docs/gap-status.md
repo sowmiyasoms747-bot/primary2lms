@@ -34,21 +34,21 @@ Status of every item in `ALS-Primary-gap-report.md` (14 Dec 2026). The README st
 
 | # | Item | Status | Evidence / still to do |
 |---|---|---|---|
-| M1 | Login and routing | Done (e2e: part) | School ID + Student ID + password; forced change; logout; expiry goes to `/login?expired=1`; band routing by `enrolledGrade`. Still to do: e2e tests for forced change, expiry and band routing. |
-| M2 | Tenant and entitlement | Done (e2e: part) | 403 for other-school data (e2e); subscription-expired screen. Still to do: e2e for the expired school. |
+| M1 | Login and routing | Done | School ID + Student ID + password; forced change before anything else; voluntary change from Profile; logout (confirm, server logout, all cached queries cleared); 401 after a failed refresh goes to `/login?expired=1` with a message; start-up while offline shows "You're offline / Try again" instead of logging the child out; band routing by `enrolledGrade`. e2e: `errors.spec.ts`, `account.spec.ts`. |
+| M2 | Tenant and entitlement | Done | 403 for other-school data (e2e in several specs); expired school sees the paused screen on every route (e2e). |
 | M3 | Native exams | Done | `tests/e2e/exams.spec.ts`. |
 | M4 | Ask Lumi | Done (frontend) | Text; hold-to-talk voice (MediaRecorder → signed upload `lumi-audio`, transcript shown); photo (`lumi-image`, type/size checked); lesson sources linked; Listen (speech synthesis, also automatic when the Read aloud preference is on); 👍/👎 feedback; copy; daily cap (remaining count, 429 → friendly stop); flagged answers (teacher told by the server); "Ask my teacher" escalation; history with delete-all; practice, notes (download, save), study plan, insights. Voice/photo follow `me.features` and the build flags (School B has voice off). RAG and safety filtering are backend work; the mock imitates them. e2e: `ask-lumi.spec.ts` (7) and `ask-lumi-voice.spec.ts` (fake microphone). New contract endpoints: GET/DELETE `/api/ai/lumi/conversations[/:id]`, POST `/api/ai/lumi/feedback`, POST `/api/ai/lumi/notes/saved`. |
-| M5 | Notifications | Partial | API and mock are ready. Still to do: the bell count, page and mark-read. |
-| M6 | Profile and settings | Partial | Preferences API and store are ready; sound is off by default. Still to do: the page. |
-| M7 | Portfolio | To do | |
+| M5 | Notifications | Done | Bell with unread count (sidebar and mobile header); list with All / New, open one → marks read and goes to its page; Mark all as read (new `POST /api/notifications/read-all`); empty states. e2e: `account.spec.ts`. |
+| M6 | Profile and settings | Done | Profile (name, class, school, Student ID); settings saved through `PUT /api/me/preferences` and applied at once: sound (off by default), read aloud, less movement, leaderboard opt-out (C4), text size; change password; Add to home screen (when the browser offers it); log out. e2e: `account.spec.ts`. |
+| M7 | Portfolio | Done | Portfolio: lessons, assignments (marks / in review) and certificates, grouped by class, read-only; reached from Progress. Contract: each item carries `grade`. e2e: `account.spec.ts`. |
 | M8 | Bookmarks and resume | Done | Bookmark button; Continue learning row; video resume (e2e). |
 | M9 | Teacher-assigned work | Done | Due work on Home and the Assignments pages come from `GET /api/assignments/mine`. |
 | M10 | Approved recordings only | Done | Only sessions with a `recordingId` (teacher-approved) can be watched; others show "Recording not shared yet". Plays from the API URL in a native `<video>` with controls (e2e). |
 | M11 | Learning events | Partial | The client sends `lesson.completed` and `video.progress`. The server derives `attempt.submitted` and `xp.awarded` from submit calls; the frontend never sends XP. Still to do: document this in `docs/api-contract.md`. |
-| M12 | States on every screen | Partial | Done on the bound pages. Still to do: the remaining pages and error-state e2e tests. |
+| M12 | States on every screen | Done | Every screen has loading, empty, error (offline / 403 / 404 / 5xx with Try again) states from `components/QueryState`. e2e: `errors.spec.ts` covers 401, expired school, forced change, Class 6, offline, 5xx and unknown pages. |
 | M13 | PWA | To do | Manifest, icons, app-shell service worker (live mode only), install prompt. |
 | M14 | Mobile offline downloads | Out of scope | Flutter app only. |
-| M15 | Promotion to Class 6 | Partial | Done: a Class 6 student (Meera) goes to the Middle placeholder. Still to do: show Primary history read-only, through the Portfolio API, on that placeholder. |
+| M15 | Promotion to Class 6 | Done | A Class 6 student goes to the Middle placeholder, which lists their Primary work (Class 5 lessons and marked assignments) read-only from the Portfolio API (e2e). |
 | M16 | Tests | Partial | 6 Playwright e2e tests pass. Still to do: Vitest units, automated visual regression, access-denial for another student, error states. |
 
 ## Open questions: defaults used until confirmed

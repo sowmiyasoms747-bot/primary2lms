@@ -11,6 +11,10 @@ export async function startMockApi(): Promise<void> {
   if (params.has('mock-offline')) updateMockSettings({ offline: params.get('mock-offline') === '1' });
   if (params.has('mock-live-now')) updateMockSettings({ liveNow: params.get('mock-live-now') === '1' });
   if (params.has('mock-lumi-limit')) updateMockSettings({ lumiDailyLimit: Number(params.get('mock-lumi-limit')) || 20 });
+  if (params.has('mock-fail')) {
+    const [path = '', times = '1'] = (params.get('mock-fail') ?? '').split(':');
+    updateMockSettings({ failPath: path, failTimes: path ? Number(times) || 1 : 0 });
+  }
   if (params.has('mock-grade-delay')) updateMockSettings({ gradeDelaySec: Number(params.get('mock-grade-delay')) || 0 });
   applyScenario(params);
   const worker = setupWorker(...handlers);

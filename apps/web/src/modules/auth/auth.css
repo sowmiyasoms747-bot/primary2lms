@@ -41,3 +41,11 @@
 .als-auth dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 16px 0 0; }
 .als-auth dt { font-weight: 800; }
 .als-auth dd { margin: 0; }
+.als-history { margin: 16px 0 8px; text-align: left; }
+.als-history h2 { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1.15rem; margin: 0 0 2px; }
+.als-history h3 { font-size: 0.95rem; margin: 12px 0 6px; color: #2d5bd7; }
+.als-history ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 260px; overflow: auto; }
+.als-history li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #f4f7fd; font-weight: 700; font-size: 0.9rem; }
+.als-history li small { color: #4a5676; font-weight: 600; }
+.als-history time, .als-history li > span:last-child { white-space: nowrap; color: #4a5676; }
+.als-auth-link { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

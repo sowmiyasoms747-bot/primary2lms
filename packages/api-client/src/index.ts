@@ -7,6 +7,7 @@ export {
   hasAccessToken,
   onApiEvent,
   refreshSession,
+  refreshSessionResult,
   newIdempotencyKey,
   uploadToSignedUrl,
   kindForStatus,
