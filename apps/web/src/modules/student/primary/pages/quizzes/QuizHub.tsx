@@ -26,7 +26,7 @@ export function QuizHub() {
           <p className="qz-tagline">Practice, Learn and Test Your Knowledge!</p>
         </div>
         <div className="qz-dash-body">
-          <img src={img('characters/fox-pencil-mascot.webp')} alt="" className="qz-fox qz-fox-dash" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-dash" />
           <div className="qz-mode-grid">
             <button type="button" className="qz-mode-card" onClick={() => go(quizPath.subjects('practice'))}>
               <img src={img('icons/quiz-mode-practice.webp')} alt="" className="qz-mode-icon" /> <span className="qz-mode-title">Practice Quiz</span>{' '}

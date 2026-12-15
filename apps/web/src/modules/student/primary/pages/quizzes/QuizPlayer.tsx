@@ -135,7 +135,7 @@ function Player({ attempt }: { attempt: QuizAttemptStart }) {
               <img key={n} src={img('icons/stat-star-3d.webp')} alt="" className={`qz-twinkle tw${n}`} />
             ))}
           </div>
-          <img src={img('characters/fox-celebrating.webp')} alt="" className="qz-fox qz-fox-feedback" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-feedback" />
           <div className="qz-feedback-main">
             <img src={img('quiz/banner-correct.webp')} alt="Correct!" className="qz-banner-img" />
             <h2 className="qz-great">Great Job!</h2>
@@ -157,7 +157,7 @@ function Player({ attempt }: { attempt: QuizAttemptStart }) {
     return (
       <QzScreen label="Incorrect answer">
         <div className="qz-card qz-feedback qz-feedback-wrong" role="status">
-          <img src={img('characters/fox-teacher-pointer.webp')} alt="" className="qz-fox qz-fox-feedback" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-feedback" />
           <div className="qz-feedback-main">
             <img src={img('quiz/banner-oops.webp')} alt="Oops! Not Quite." className="qz-banner-img" />
             <p className="qz-correct-answer">

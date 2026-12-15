@@ -72,7 +72,7 @@ function Instructions({ a }: { a: Assignment }) {
             Start Assignment ▶
           </button>
         </div>
-        <img src={img('characters/fox-thumbs-up.webp')} alt="" className="quiz-fox-thumbs-corner" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-thumbs-corner" />
       </div>
     </div>
   );
@@ -93,7 +93,7 @@ function InReview({ a, onCheck, checking }: { a: Assignment; onCheck: () => void
       
       <div className="view-dashboard-card asg-review-card">
         <div className="asg-stage-split">
-          <img src={img('characters/fox-reading-sitting.webp')} alt="" className="asg-stage-fox" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="asg-stage-fox" />
           <div className="asg-stage-main">
             <div className="hourglass-anim-wrap">
               <img src={img('icons/ach-hourglass.webp')} alt="" className="hourglass-big-img" />
@@ -161,7 +161,7 @@ function GradedResult({ a }: { a: Assignment }) {
         </div>
         <div className="result-body-layout">
           <div className="result-score-col">
-            <img src={img('characters/fox-thumbs-up.webp')} alt="" className="fox-result-cheer-img" />
+            <img src={img('characters/hedgehog-mascot.webp')} alt="" className="fox-result-cheer-img" />
             <div className="result-score-box">
               <span className="score-box-sub">Score</span>
               <p className="score-box-big">

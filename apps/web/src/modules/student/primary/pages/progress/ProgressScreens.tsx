@@ -98,7 +98,7 @@ export function ProgressHub() {
           <p className="qz-tagline">Track your learning, performance, and overall growth!</p>
         </div>
         <div className="qz-dash-body">
-          <img src={img('characters/fox-thumbs-up.webp')} alt="" className="qz-fox qz-fox-dash" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-dash" />
           <div className="qz-mode-grid">
             {cards.map((c) => (
               <Link key={c.title} to={c.to} className="qz-mode-card">
@@ -341,7 +341,7 @@ export function ProgressStreak() {
                   </div>
                 </div>
               </div>
-              <img src={img('characters/fox-celebrating.webp')} alt="" className="quiz-fox-reading-corner" />
+              <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
             </div>
           );
         }}
@@ -421,7 +421,7 @@ export function ProgressInsights() {
                 <Link className="btn-start-quiz-orange btn-study-plan-glow" to={lumiPath.plan}>🎯 Get Study Plan ▶</Link>
               </div>
             </div>
-            <img src={img('characters/fox-pencil-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
+            <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
           </div>
         )}
       </WithProgress>
@@ -462,7 +462,7 @@ export function ProgressMilestone() {
               </div>
               <h1 className="milestone-headline">You have completed {p.milestone.percent}% of your learning! 🎉</h1>
               <Link className="btn-start-quiz-green-giant" to={P.learning}>Continue Learning ▶</Link>{' '}
-              <img src={img('characters/fox-celebrating.webp')} alt="" className="quiz-fox-cheer-corner" />
+              <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-cheer-corner" />
             </div>
           )
         }

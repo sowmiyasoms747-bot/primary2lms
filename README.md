@@ -81,7 +81,8 @@ Branding (ALS / Ask Lumi), a class-only leaderboard, live classes that open the 
 - An Exams item and an account row (avatar + bell) in the sidebar.
 - Small link rows on the Ask Lumi, Achievements and Progress hubs, which reach screens the demo had no way to reach.
 - Progress screens 5–9 are styled; the demo shipped them without CSS (audit §5.4).
-- Corner foxes no longer cover controls on phones.
+- The fox mascot is replaced by the ALS hedgehog (requested by the product owner). One pose, `assets/characters/hedgehog-mascot.webp`, is used everywhere the demo had one of 11 fox poses; the CSS class names still say `fox`.
+- Corner mascots no longer cover controls on phones.
 - On phones (≤600px) the layouts that the demo's own 390px screenshots cut off on the right (Progress stats, Live rows, Ask Lumi help/plan/notes/practice, the assignment table, lesson footers) reflow into one column, or scroll inside their card for tables. Desktop and tablet are unchanged.
 
 All of this is listed in `docs/gap-status.md` and `docs/primary-audit.md`.

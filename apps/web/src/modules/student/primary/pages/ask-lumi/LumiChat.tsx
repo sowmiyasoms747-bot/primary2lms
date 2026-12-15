@@ -258,7 +258,7 @@ function ChatScreen({ conversation, mode }: { conversation: LumiConversationDeta
             </div>
           </>
         )}
-        <img src={img('characters/fox-reading-sitting.webp')} alt="" className="quiz-fox-reading-corner" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
       </div>
     </div>
   );

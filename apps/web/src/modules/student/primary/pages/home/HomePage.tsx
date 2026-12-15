@@ -236,7 +236,7 @@ export default function HomePage() {
       </div>
       <section className="banner-section">
         <div className="waving-fox-anchor" aria-hidden="true">
-          <img src={img('characters/fox-waving.webp')} alt="" className="waving-fox-graphic" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="waving-fox-graphic" />
         </div>
         <div className="banner-right-content">
           <div className="welcome-text-group">

@@ -92,18 +92,18 @@ export function Sidebar({ open, onClose, name, avatarUrl, unread }: Props) {
         </Link>
         <BellButton unread={unread} className="als-icon-btn" />
       </div>
-      {/* Fox Mascot sitting at the bottom of sidebar */}
+      {/* Hedgehog mascot at the bottom of the sidebar */}
       <div className="sidebar-reading-fox">
         <button
           type="button"
           className="mascot-button"
-          aria-label="Talk to the fox"
+          aria-label="Talk to the hedgehog"
           onClick={() => {
             playSound('chime');
-            showModal('🦊 Friendly Fox Mascot', MASCOT_LINES[Math.floor(Math.random() * MASCOT_LINES.length)] ?? '');
+            showModal('🦔 Friendly Hedgehog Mascot', MASCOT_LINES[Math.floor(Math.random() * MASCOT_LINES.length)] ?? '');
           }}
         >
-          <img src={img('characters/fox-pencil-mascot.webp')} alt="" className="reading-fox-img" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="reading-fox-img" />
         </button>
       </div>
     </aside>

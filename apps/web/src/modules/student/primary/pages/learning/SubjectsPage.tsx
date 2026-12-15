@@ -18,7 +18,7 @@ export default function SubjectsPage() {
             <p className="qz-tagline">Choose a subject and start your learning adventure!</p>
           </div>
           <div className="qz-dash-body">
-            <img src={img('characters/fox-waving.webp')} alt="" className="qz-fox qz-fox-dash" />
+            <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-dash" />
             {q.isError ? (
               <ErrorState error={q.error} onRetry={() => q.refetch()} />
             ) : !q.data ? (

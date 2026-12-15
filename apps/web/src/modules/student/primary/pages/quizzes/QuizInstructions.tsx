@@ -38,7 +38,7 @@ export function QuizInstructions() {
     <QzScreen label="Quiz instructions">
       <QuizCrumbs items={[parent, { label: crumb }]} />
       <div className="qz-card qz-instructions">
-        <img src={img('characters/fox-thumbs-up.webp')} alt="" className="qz-fox qz-fox-instr" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-instr" />
         <div className="qz-instr-main">
           <div className="qz-instr-head">
             <img src={img('icons/quiz-clipboard-3d.webp')} alt="" className="qz-clipboard" />

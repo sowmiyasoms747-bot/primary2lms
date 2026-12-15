@@ -27,7 +27,7 @@ interface MessageProps {
 }
 
 /** Fox + message card used for empty, error and blocked states. */
-export function MessageCard({ title, body, fox = 'characters/fox-thumbs-up.webp', action, tone = 'info' }: MessageProps) {
+export function MessageCard({ title, body, fox = 'characters/hedgehog-mascot.webp', action, tone = 'info' }: MessageProps) {
   return (
     <div className={`qz-card als-message-card als-tone-${tone}`} role={tone === 'error' ? 'alert' : 'status'}>
       <img src={img(fox)} alt="" className="als-message-fox" />
@@ -41,7 +41,7 @@ export function MessageCard({ title, body, fox = 'characters/fox-thumbs-up.webp'
 }
 
 export function EmptyState({ title, body, action }: { title: string; body: ReactNode; action?: ReactNode }) {
-  return <MessageCard title={title} body={body} action={action} fox="characters/fox-reading-sitting.webp" />;
+  return <MessageCard title={title} body={body} action={action} fox="characters/hedgehog-mascot.webp" />;
 }
 
 export function ErrorState({ error, onRetry }: { error: ApiError | Error | null; onRetry?: () => void }) {
@@ -58,11 +58,11 @@ export function ErrorState({ error, onRetry }: { error: ApiError | Error | null;
   );
   switch (kind) {
     case 'forbidden':
-      return <MessageCard tone="warn" fox="characters/fox-teacher-pointer.webp" title="You can't open this page" body="This page belongs to another class or school. If you think this is a mistake, ask your teacher." action={home} />;
+      return <MessageCard tone="warn" fox="characters/hedgehog-mascot.webp" title="You can't open this page" body="This page belongs to another class or school. If you think this is a mistake, ask your teacher." action={home} />;
     case 'not_found':
       return <MessageCard tone="warn" title="We couldn't find that" body="It may have been moved or removed." action={home} />;
     case 'offline':
-      return <MessageCard tone="warn" fox="characters/fox-reading-sitting.webp" title="You're offline" body="Check your internet connection, then try again." action={retry} />;
+      return <MessageCard tone="warn" fox="characters/hedgehog-mascot.webp" title="You're offline" body="Check your internet connection, then try again." action={retry} />;
     case 'rate_limited':
       return <MessageCard tone="warn" title="Let's take a little break" body={(error as ApiError).message || "You've reached today's limit. Try again later."} action={home} />;
     case 'subscription_expired':
@@ -71,7 +71,7 @@ export function ErrorState({ error, onRetry }: { error: ApiError | Error | null;
     case 'invalid':
       return <MessageCard tone="warn" title="That didn't work" body={(error as ApiError).message} action={retry ?? home} />;
     default:
-      return <MessageCard tone="error" fox="characters/fox-teacher-pointer.webp" title="Something went wrong" body="It's not your fault. Please try again in a moment." action={<>{retry}{home}</>} />;
+      return <MessageCard tone="error" fox="characters/hedgehog-mascot.webp" title="Something went wrong" body="It's not your fault. Please try again in a moment." action={<>{retry}{home}</>} />;
   }
 }
 

@@ -51,7 +51,7 @@ export function GameStep({ lesson }: { lesson: Lesson }) {
           <h2 className="game-question-title" id="game-q">{q.prompt}</h2>
           <div className="game-interactive-row">
             <div className="game-fox-thinking" aria-hidden="true">
-              <img src={img('characters/fox-teacher-pointer.webp')} alt="" className="game-fox-img" />
+              <img src={img('characters/hedgehog-mascot.webp')} alt="" className="game-fox-img" />
             </div>
             <div className="game-options-trio" role="group" aria-labelledby="game-q">
               {q.options.map((o) => {

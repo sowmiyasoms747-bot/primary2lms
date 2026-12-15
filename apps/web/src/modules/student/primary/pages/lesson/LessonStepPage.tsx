@@ -42,7 +42,7 @@ export default function LessonStepPage() {
         <LessonHeader lesson={l} step={step} />
         <MessageCard
           tone="warn"
-          fox="characters/fox-teacher-pointer.webp"
+          fox="characters/hedgehog-mascot.webp"
           title={`🔒 ${STEP_LABEL[step]} is locked`}
           body={prev ? `Finish ${STEP_LABEL[prev]} first to unlock this step!` : 'Finish the chapter before this one first!'}
           action={

@@ -36,7 +36,7 @@ export default function PortfolioPage() {
       </nav>
       <div className="view-dashboard-card als-portfolio-card">
         <div className="als-notif-head">
-          <img src={img('characters/fox-with-trophy.webp')} alt="" className="als-notif-fox" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="als-notif-fox" />
           <div>
             <h1 className="section-title-bold">My Portfolio</h1>
             <p className="als-notif-sub">All the work you have finished, in every class.</p>

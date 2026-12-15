@@ -175,7 +175,7 @@ export function VideoStep({ lesson }: { lesson: Lesson }) {
             )}
             {!started && (
               <div className="video-teacher-fox" aria-hidden="true">
-                <img src={img('characters/fox-teacher-pointer.webp')} alt="" className="video-fox-img" />
+                <img src={img('characters/hedgehog-mascot.webp')} alt="" className="video-fox-img" />
               </div>
             )}
             {failed && <p className="als-video-error" role="alert">This video can't play right now. Check your internet and try again later.</p>}

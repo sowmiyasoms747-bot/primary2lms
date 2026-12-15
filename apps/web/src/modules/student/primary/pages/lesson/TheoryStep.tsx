@@ -81,7 +81,7 @@ export function TheoryStep({ lesson }: { lesson: Lesson }) {
         <div className="theory-main-content-layout">
           <div className="theory-explanation-col">{renderBlocks(lesson.theory.blocks)}</div>
           <div className="theory-fox-teacher-wrap" aria-hidden="true">
-            <img src={img('characters/fox-teacher-pointer.webp')} alt="" className="fox-teacher-img" />
+            <img src={img('characters/hedgehog-mascot.webp')} alt="" className="fox-teacher-img" />
           </div>
         </div>
         <div className="lesson-footer-nav">

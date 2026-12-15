@@ -282,7 +282,7 @@ function SubmitScreen({ a }: { a: Assignment }) {
     <div className="flow-screen-panel active-screen" id="asgScreen6" data-asg-screen="6">
       <div className="view-dashboard-card asg-submit-card">
         <div className="asg-stage-split">
-          <img src={img('characters/fox-celebrating.webp')} alt="" className="asg-stage-fox" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="asg-stage-fox" />
           <div className="asg-stage-main">
             <div className="asg-submit-icon-circ" aria-hidden="true">
               <span className="asg-burst-rays"></span>{' '}

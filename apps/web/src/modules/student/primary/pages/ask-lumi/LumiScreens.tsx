@@ -96,7 +96,7 @@ export function LumiHelp() {
             </div>
           </div>
         </div>
-        <img src={img('characters/fox-reading-sitting.webp')} alt="" className="quiz-fox-reading-corner" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
       </div>
     </div>
   );
@@ -239,7 +239,7 @@ function PracticeGame({ p }: { p: LumiPractice }) {
             )}
           </div>
         </div>
-        <img src={img('characters/fox-reading-sitting.webp')} alt="" className="quiz-fox-reading-corner" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
       </div>
     </div>
   );
@@ -314,7 +314,7 @@ function NotesLoader({ lessonId }: { lessonId: string }) {
             {save.isSuccess ? ' Saved to My Learning' : ' Save to My Learning'}
           </button>
         </div>
-        <img src={img('characters/fox-reading-sitting.webp')} alt="" className="quiz-fox-reading-corner" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
       </div>
     </div>
   );
@@ -427,7 +427,7 @@ export function LumiHistoryScreen() {
             ))}
           </ul>
         )}
-        <img src={img('characters/fox-reading-sitting.webp')} alt="" className="quiz-fox-reading-corner" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
       </div>
     </div>
   );

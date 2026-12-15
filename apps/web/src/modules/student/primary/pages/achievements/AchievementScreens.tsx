@@ -95,7 +95,7 @@ export function AchievementHub() {
           <p className="qz-tagline">Celebrate Your Learning Journey! Earn badges, collect rewards, and level up!</p>
         </div>
         <div className="qz-dash-body">
-          <img src={img('characters/fox-with-trophy.webp')} alt="" className="qz-fox qz-fox-dash" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-dash" />
           {g.isError ? (
             <ErrorState error={g.error} onRetry={() => g.refetch()} />
           ) : (
@@ -580,7 +580,7 @@ export function AchievementSummary() {
                 <h1 className="als-h-reset"><span>My Achievement Summary</span></h1>
               </div>
               <div className="av-summary-body">
-                <img src={img('characters/fox-celebrating.webp')} alt="" className="qz-fox av-summary-fox" />
+                <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox av-summary-fox" />
                 <ul className="av-stat-grid als-unstyled-list">
                   {stats.map(([icon, value, label]) => (
                     <li className="av-stat" key={label}>

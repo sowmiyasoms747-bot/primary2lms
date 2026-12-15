@@ -54,7 +54,7 @@ export default function ProfilePage() {
               <span>Student ID: {u.id}</span>
             </p>
           </div>
-          <img src={img('characters/fox-thumbs-up.webp')} alt="" className="als-profile-fox" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="als-profile-fox" />
         </div>
 
         <div className="als-profile-grid">

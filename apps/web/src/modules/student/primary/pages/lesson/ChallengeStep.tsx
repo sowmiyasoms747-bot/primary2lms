@@ -93,7 +93,7 @@ export function ChallengeStep({ lesson }: { lesson: Lesson }) {
               })}
             </div>
             <div className="challenge-fox-corner" aria-hidden="true">
-              <img src={img('characters/fox-celebrating.webp')} alt="" className="challenge-fox-img" />
+              <img src={img('characters/hedgehog-mascot.webp')} alt="" className="challenge-fox-img" />
             </div>
           </div>
           <p className="als-visually-hidden" aria-live="polite">

@@ -37,7 +37,7 @@ export default function NotificationsPage() {
     <section className="app-view active" id="view-notifications">
       <div className="view-dashboard-card als-notif-card">
         <div className="als-notif-head">
-          <img src={img('characters/fox-thumbs-up.webp')} alt="" className="als-notif-fox" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="als-notif-fox" />
           <div>
             <h1 className="section-title-bold">Notifications</h1>
             <p className="als-notif-sub" aria-live="polite">

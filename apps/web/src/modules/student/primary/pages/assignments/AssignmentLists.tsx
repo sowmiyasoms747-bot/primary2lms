@@ -27,7 +27,7 @@ export function AssignmentHub() {
           <p className="qz-tagline">Complete Tasks, Practice More, and Show Your Learning!</p>
         </div>
         <div className="qz-dash-body">
-          <img src={img('characters/fox-pencil-mascot.webp')} alt="" className="qz-fox qz-fox-dash" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-dash" />
           {q.isError ? (
             <ErrorState error={q.error} onRetry={() => q.refetch()} />
           ) : (

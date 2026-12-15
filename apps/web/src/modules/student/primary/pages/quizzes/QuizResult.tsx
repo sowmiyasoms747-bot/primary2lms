@@ -24,7 +24,7 @@ export function QuizResultPage() {
         </div>
         <h1 className="qz-result-sub">{r.title}</h1>
         <div className="qz-result-body">
-          <img src={img('characters/fox-with-trophy.webp')} alt="" className="qz-fox qz-fox-result" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-result" />
           <div className="qz-score-box">
             <span className="qz-score-label">Your Score</span>{' '}
             <span className="qz-score-big">

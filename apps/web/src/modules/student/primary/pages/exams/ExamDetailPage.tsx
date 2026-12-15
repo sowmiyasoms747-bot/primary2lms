@@ -16,7 +16,7 @@ function Result({ exam }: { exam: ExamSummary }) {
       <MessageCard
         title="Results not published yet"
         body="You've finished this exam. Your teacher will share the results soon — check back later!"
-        fox="characters/fox-reading-sitting.webp"
+        fox="characters/hedgehog-mascot.webp"
       />
     );
   return (
@@ -69,7 +69,7 @@ export default function ExamDetailPage() {
 
   return wrap(
     <div className="qz-card qz-instructions">
-      <img src={img('characters/fox-thumbs-up.webp')} alt="" className="qz-fox qz-fox-instr" />
+      <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-instr" />
       <div className="qz-instr-main">
         <div className="qz-instr-head">
           <img src={img('icons/quiz-clipboard-3d.webp')} alt="" className="qz-clipboard" />

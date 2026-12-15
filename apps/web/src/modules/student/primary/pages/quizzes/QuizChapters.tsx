@@ -76,7 +76,7 @@ export function QuizChapters() {
             </div>
           )}
         </div>
-        <img src={img('characters/fox-winking-thumbs-up.webp')} alt="" className="qz-fox qz-fox-chapter" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-chapter" />
       </div>
     </QzScreen>
   );

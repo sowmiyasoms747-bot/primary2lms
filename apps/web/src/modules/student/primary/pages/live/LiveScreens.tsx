@@ -30,7 +30,7 @@ export function LiveHub() {
           <p className="qz-tagline">Join real-time classes with your teacher, ask doubts and learn together!</p>
         </div>
         <div className="qz-dash-body">
-          <img src={img('characters/fox-laptop.webp')} alt="" className="qz-fox qz-fox-dash" />
+          <img src={img('characters/hedgehog-mascot.webp')} alt="" className="qz-fox qz-fox-dash" />
           {q.isError ? (
             <ErrorState error={q.error} onRetry={() => q.refetch()} />
           ) : (
@@ -61,7 +61,7 @@ export function LiveNow() {
     <MessageCard
       title="No class is live right now"
       body={next ? `Your next class is ${next.title}, ${whenShort(next)}. You can join 10 minutes before it starts.` : 'There are no classes scheduled yet.'}
-      fox="characters/fox-laptop.webp"
+      fox="characters/hedgehog-mascot.webp"
       action={<Link className="qz-btn" to={livePath.upcoming}>See upcoming classes</Link>}
     />
   );
@@ -107,7 +107,7 @@ export function LiveUpcoming() {
             ))}
           </ul>
         )}
-        <img src={img('characters/fox-reading-sitting.webp')} alt="" className="quiz-fox-reading-corner" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
       </div>
     </div>
   );
@@ -205,7 +205,7 @@ function LiveCompleted({ s }: { s: LiveSession }) {
             <span>Practice Quiz</span>
           </Link>
         </div>
-        <img src={img('characters/fox-live-celebrating.webp')} alt="" className="quiz-fox-cheer-corner" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-cheer-corner" />
       </div>
     </div>
   );
@@ -261,7 +261,7 @@ export function LiveJoin() {
           Join Now ▶
         </JoinLiveButton>
         <p className="als-exam-note">The class opens in a new tab.</p>{' '}
-        <img src={img('characters/fox-headphones.webp')} alt="" className="quiz-fox-reading-corner" />
+        <img src={img('characters/hedgehog-mascot.webp')} alt="" className="quiz-fox-reading-corner" />
       </div>
     </div>
   );

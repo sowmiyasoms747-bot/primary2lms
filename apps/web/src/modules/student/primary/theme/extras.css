@@ -1148,3 +1148,6 @@ html.theme-primary.als-reduced-motion *::after {
   .theme-primary .lesson-breadcrumbs-header { flex-wrap: wrap; gap: 8px; }
   .theme-primary .lesson-footer-nav { flex-wrap: wrap; gap: 10px; }
 }
+
+/* Mascot: one hedgehog image replaces the demo's fox poses. Never stretch it where a box was sized for a fox pose. */
+.theme-primary img[src*="hedgehog-mascot"] { object-fit: contain; }
